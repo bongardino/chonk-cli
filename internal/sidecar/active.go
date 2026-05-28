@@ -12,8 +12,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/session"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/session"
 )
 
 // ActiveSidecar holds the currently active sidecar for a project.

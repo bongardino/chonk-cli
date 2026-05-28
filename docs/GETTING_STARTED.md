@@ -1,8 +1,8 @@
-# Getting Started with chunk
+# Getting Started with chonk
 
-`chunk` is a CLI that does two related things:
+`chonk` is a CLI that does two related things:
 
-1. **Generates team review context** — mines real PR review comments from GitHub, analyzes them with Claude, and produces a `.chunk/context/review-prompt.md` file that encodes how your team actually reviews code. AI coding agents pick this file up automatically and apply your team's standards.
+1. **Generates team review context** — mines real PR review comments from GitHub, analyzes them with Claude, and produces a `.chonk/context/review-prompt.md` file that encodes how your team actually reviews code. AI coding agents pick this file up automatically and apply your team's standards.
 
 2. **Validates changes remotely** — runs your quality checks (tests, lint, format) in a clean cloud environment on CircleCI before you push, so you catch failures that only reproduce outside your machine.
 
@@ -11,25 +11,25 @@
 ## Installation
 
 ```bash
-brew install CircleCI-Public/circleci/chunk
+brew install CircleCI-Public/circleci/chonk
 ```
 
 Verify:
 
 ```bash
-chunk --version
+chonk --version
 ```
 
 ---
 
 ## Concepts
 
-### .chunk/ directory
+### .chonk/ directory
 
-The `.chunk/` directory lives at the root of your project and holds configuration that should be version-controlled. After running `chunk init` and `chunk build-prompt`, it looks like:
+The `.chonk/` directory lives at the root of your project and holds configuration that should be version-controlled. After running `chonk init` and `chonk build-prompt`, it looks like:
 
 ```
-.chunk/
+.chonk/
 ├── config.json              # Configured validation commands
 └── context/
     └── review-prompt.md     # Generated team review standards
@@ -43,7 +43,7 @@ Sidecars are in preview for CircleCI customers on Performance and Scale plans.
 
 ### Skills
 
-**Skills** are instructions for AI coding agents (Claude Code, Cursor, Codex). Running `chunk skill install` copies skill files into your agent's configuration directory, teaching it commands like `/chunk-review` and how to run the sidecar dev loop.
+**Skills** are instructions for AI coding agents (Claude Code, Cursor, Codex). Running `chonk skill install` copies skill files into your agent's configuration directory, teaching it commands like `/chonk-review` and how to run the sidecar dev loop.
 
 ---
 
@@ -52,39 +52,39 @@ Sidecars are in preview for CircleCI customers on Performance and Scale plans.
 Store credentials for the services you plan to use:
 
 ```bash
-chunk auth set anthropic   # required for build-prompt and init
-chunk auth set github      # required for build-prompt
-chunk auth set circleci    # required for sidecars and task runs
+chonk auth set anthropic   # required for build-prompt and init
+chonk auth set github      # required for build-prompt
+chonk auth set circleci    # required for sidecars and task runs
 ```
 
 Check status at any time:
 
 ```bash
-chunk auth status
+chonk auth status
 ```
 
-Credentials are stored in `~/.config/chunk/config.json` (respects `XDG_CONFIG_HOME`). You can also set them as environment variables:
+Credentials are stored in `~/.config/chonk/config.json` (respects `XDG_CONFIG_HOME`). You can also set them as environment variables:
 
 | Variable | Used by |
 |---|---|
 | `ANTHROPIC_API_KEY` | `build-prompt`, `init` |
 | `GITHUB_TOKEN` | `build-prompt` |
 | `CIRCLE_TOKEN` | `sidecar`, `task` |
-| `CIRCLECI_ORG_ID` | `sidecar` (optional; overrides `orgID` in `.chunk/config.json`) |
+| `CIRCLECI_ORG_ID` | `sidecar` (optional; overrides `orgID` in `.chonk/config.json`) |
 
 ---
 
 ## Step 2: Initialize your project
 
-Run this once per project. It auto-detects your test and lint commands (using Claude), creates `.chunk/config.json`, and wires up `.claude/settings.json` so hooks run automatically when your AI coding agent commits code.
+Run this once per project. It auto-detects your test and lint commands (using Claude), creates `.chonk/config.json`, and wires up `.claude/settings.json` so hooks run automatically when your AI coding agent commits code.
 
 ```bash
-chunk init
+chonk init
 ```
 
 What it creates:
 
-- **`.chunk/config.json`** — list of validation commands (test, lint, format)
+- **`.chonk/config.json`** — list of validation commands (test, lint, format)
 - **`.claude/settings.json`** — hooks that run validation before commits and after each agent session
 
 Review the generated config and adjust commands if needed:
@@ -102,10 +102,10 @@ Review the generated config and adjust commands if needed:
 Run validations manually:
 
 ```bash
-chunk validate           # run all commands
-chunk validate test      # run a specific command
-chunk validate --list    # list what's configured
-chunk validate --dry-run # print commands without executing
+chonk validate           # run all commands
+chonk validate test      # run a specific command
+chonk validate --list    # list what's configured
+chonk validate --dry-run # print commands without executing
 ```
 
 ---
@@ -116,10 +116,10 @@ This step mines your GitHub PR history and generates a prompt that captures how 
 
 ```bash
 # Auto-detects org and repos from your git remote
-chunk build-prompt
+chonk build-prompt
 
 # Or specify explicitly
-chunk build-prompt --org myorg --repos api,backend --top 10 --since 2024-01-01
+chonk build-prompt --org myorg --repos api,backend --top 10 --since 2024-01-01
 ```
 
 The pipeline runs three steps:
@@ -128,7 +128,7 @@ The pipeline runs three steps:
 2. **Analyze** — sends comments to Claude Sonnet to extract patterns
 3. **Generate** — sends patterns to Claude Opus to produce a focused prompt
 
-Output lands at `.chunk/context/review-prompt.md`. Commit this file — your team's AI agents will read it automatically.
+Output lands at `.chonk/context/review-prompt.md`. Commit this file — your team's AI agents will read it automatically.
 
 ---
 
@@ -137,17 +137,17 @@ Output lands at `.chunk/context/review-prompt.md`. Commit this file — your tea
 Skills install slash commands into your AI coding agents so they can run reviews and use sidecars.
 
 ```bash
-chunk skill install     # install or update all skills
-chunk skill list        # check installation status
+chonk skill install     # install or update all skills
+chonk skill list        # check installation status
 ```
 
 After installing, your agent gains these skills:
 
 | Skill | Trigger | What it does |
 |---|---|---|
-| `chunk-review` | "review my changes" / "chunk review" | Applies your team's review standards to the current diff |
-| `chunk-sidecar` | "validate on the sidecar" / "sidecar dev loop" | Syncs and validates changes on a remote CircleCI environment |
-| `chunk-testing-gaps` | "find testing gaps" / "mutation test" | Runs mutation testing to find undertested code |
+| `chonk-review` | "review my changes" / "chonk review" | Applies your team's review standards to the current diff |
+| `chonk-sidecar` | "validate on the sidecar" / "sidecar dev loop" | Syncs and validates changes on a remote CircleCI environment |
+| `chonk-testing-gaps` | "find testing gaps" / "mutation test" | Runs mutation testing to find undertested code |
 | `debug-ci-failures` | "debug CI" / "why is CI failing" | Analyzes CircleCI build failures and flaky tests |
 
 See [docs/SKILLS.md](SKILLS.md) for full details on each skill.
@@ -156,10 +156,10 @@ See [docs/SKILLS.md](SKILLS.md) for full details on each skill.
 
 ## Step 5: Review changes
 
-Once `.chunk/context/review-prompt.md` exists and skills are installed, ask your agent to review:
+Once `.chonk/context/review-prompt.md` exists and skills are installed, ask your agent to review:
 
 ```
-chunk review
+chonk review
 review my changes
 review PR #123
 ```
@@ -176,13 +176,13 @@ Before creating a sidecar in a non-interactive session (AI agents, scripts), set
 your CircleCI org ID once per project:
 
 ```bash
-chunk auth set circleci
-chunk config set orgID <your-org-id>
-chunk sidecar create
+chonk auth set circleci
+chonk config set orgID <your-org-id>
+chonk sidecar create
 ```
 
-`chunk config show` displays the resolved `orgID` when set. One-off overrides:
-`chunk sidecar create --org-id <id>` or `CIRCLECI_ORG_ID=<id> chunk sidecar create`.
+`chonk config show` displays the resolved `orgID` when set. One-off overrides:
+`chonk sidecar create --org-id <id>` or `CIRCLECI_ORG_ID=<id> chonk sidecar create`.
 See [docs/CLI.md](CLI.md) for the full resolution order (`--org-id` → env →
 project config → interactive picker).
 
@@ -192,20 +192,20 @@ Sidecars let you run validations in a clean cloud environment. The typical loop:
 
 ```bash
 # Create a sidecar (--name is optional; a random name is generated if omitted)
-chunk sidecar create
-chunk sidecar create --name my-sidecar
+chonk sidecar create
+chonk sidecar create --name my-sidecar
 
 # Set it as active
-chunk sidecar use <id>
+chonk sidecar use <id>
 
 # Dev loop: sync then validate
-chunk sidecar sync           # push local changes to sidecar
-chunk validate --remote      # run validate commands on sidecar
+chonk sidecar sync           # push local changes to sidecar
+chonk validate --remote      # run validate commands on sidecar
 ```
 
-The active sidecar and snapshot state are stored in `$XDG_DATA_HOME/chunk/<project>/` (default: `~/.local/share/chunk/<project>/`) — never inside the repo. The project key is derived from the git root path.
+The active sidecar and snapshot state are stored in `$XDG_DATA_HOME/chonk/<project>/` (default: `~/.local/share/chonk/<project>/`) — never inside the repo. The project key is derived from the git root path.
 
-Or hand this off to the `chunk-sidecar` skill:
+Or hand this off to the `chonk-sidecar` skill:
 
 ```
 validate on the sidecar
@@ -219,27 +219,27 @@ The skill handles the full loop: auth checks → find active sidecar → sync �
 Auto-detect your tech stack and build a sidecar image for it:
 
 ```bash
-chunk sidecar env                                    # detect stack, save to config
-chunk sidecar env | chunk sidecar build --tag myimg  # build Docker image
-chunk sidecar create --image myimg                   # name auto-generated
+chonk sidecar env                                    # detect stack, save to config
+chonk sidecar env | chonk sidecar build --tag myimg  # build Docker image
+chonk sidecar create --image myimg                   # name auto-generated
 ```
 
 ### Environment variables
 
-`chunk sidecar ssh`, `chunk sidecar setup`, and `chunk validate` (when running remotely) automatically load `.env.local` from your working directory and forward its variables to the remote sidecar session. This lets you pass secrets and configuration without embedding them in your shell or committing them to the repo.
+`chonk sidecar ssh`, `chonk sidecar setup`, and `chonk validate` (when running remotely) automatically load `.env.local` from your working directory and forward its variables to the remote sidecar session. This lets you pass secrets and configuration without embedding them in your shell or committing them to the repo.
 
 ```bash
 # .env.local is loaded automatically — no flag needed
-chunk sidecar ssh
-chunk validate --remote
+chonk sidecar ssh
+chonk validate --remote
 
 # Override with a different file
-chunk sidecar ssh --env-file /path/to/other.env
-chunk validate --remote --env-file /path/to/other.env
+chonk sidecar ssh --env-file /path/to/other.env
+chonk validate --remote --env-file /path/to/other.env
 
 # Add individual variables (merged on top of the file)
-chunk sidecar ssh --env MY_VAR=value
-chunk validate --remote --env MY_VAR=value
+chonk sidecar ssh --env MY_VAR=value
+chonk validate --remote --env MY_VAR=value
 ```
 
 Variables from `--env` flags take precedence over those in `--env-file`. `.env.local` is gitignored by convention, so it's a safe place to store project-specific secrets.
@@ -249,10 +249,10 @@ Variables from `--env` flags take precedence over those in `--env-file`. `.env.l
 Capture a configured environment so future sidecars boot fast:
 
 ```bash
-chunk sidecar snapshot list
-chunk sidecar snapshot create --name checkpoint
+chonk sidecar snapshot list
+chonk sidecar snapshot create --name checkpoint
 # Later:
-chunk sidecar create --image <snapshot-id>           # name auto-generated
+chonk sidecar create --image <snapshot-id>           # name auto-generated
 ```
 
 `snapshot list` prints each snapshot's name and ID for your org (from `--org-id`, project config, or the org picker). `snapshot create` deletes the source sidecar once the snapshot is captured to avoid leaking the build instance. If it was the active sidecar, local active-sidecar state is cleared too — launch a new one from the snapshot to resume work.
@@ -268,14 +268,14 @@ CircleCI Smarter Testing splits your test suite into independent **atoms** and d
 **Built-in templates (Go and pytest):**
 
 ```bash
-chunk init --skip-test-suites=false
+chonk init --skip-test-suites=false
 ```
 
 > `--skip-test-suites` defaults to `true`, so you must pass `=false` explicitly. The `=` is required — `--skip-test-suites false` does not work with boolean cobra flags.
 
 This detects `go.mod` or `pyproject.toml` and writes a matching template. If the file already exists it is left as-is.
 
-**Other stacks (Jest, RSpec, etc.):** write the file manually or ask your AI agent to `"scaffold test-suites.yml"` (the `chunk-sidecar` skill covers per-language patterns). The file schema:
+**Other stacks (Jest, RSpec, etc.):** write the file manually or ask your AI agent to `"scaffold test-suites.yml"` (the `chonk-sidecar` skill covers per-language patterns). The file schema:
 
 ```yaml
 ---
@@ -303,16 +303,16 @@ After writing `.circleci/test-suites.yml`, use the sidecar to verify it works in
 
 ```bash
 # 1. Push your local tree (including the new file) to the sidecar
-chunk sidecar sync
+chonk sidecar sync
 
 # 2. Test discover — should print one atom per line and exit zero
-chunk validate --remote --cmd "go list -f '{{ if or (len .TestGoFiles) (len .XTestGoFiles) }} {{ .ImportPath }} {{end}}' ./..."
+chonk validate --remote --cmd "go list -f '{{ if or (len .TestGoFiles) (len .XTestGoFiles) }} {{ .ImportPath }} {{end}}' ./..."
 
 # 3. Test run with a sample atom — should produce junit XML at the declared path
-chunk validate --remote --cmd "go tool gotestsum --junitfile=test-reports/tests.xml -- -race ./internal/config/..."
+chonk validate --remote --cmd "go tool gotestsum --junitfile=test-reports/tests.xml -- -race ./internal/config/..."
 
 # 4. Validate your CircleCI config references the suite correctly
-chunk validate --remote --cmd "circleci config validate"
+chonk validate --remote --cmd "circleci config validate"
 ```
 
 Replace the Go commands above with your stack's `discover` and `run` commands. For the run step, substitute `<< test.atoms >>` with one or two atoms from discover's output and `<< outputs.junit >>` with the `outputs.junit` path from your YAML.
@@ -350,7 +350,7 @@ The `--suite` value must match the `name` field in `.circleci/test-suites.yml`. 
 
 ## Hook behavior
 
-After `chunk init`, two hooks run automatically in Claude Code and Cursor:
+After `chonk init`, two hooks run automatically in Claude Code and Cursor:
 
 - **PreToolUse** — runs before every `git commit`. Blocks the commit if any validation command fails.
 - **Stop** — runs when the agent finishes a session. Skips if the working tree is clean; runs all configured commands otherwise.
@@ -365,16 +365,16 @@ See [docs/HOOKS.md](HOOKS.md) for configuration details.
 
 ```
 Start coding session
-    └─ Agent picks up .chunk/context/review-prompt.md automatically
+    └─ Agent picks up .chonk/context/review-prompt.md automatically
 
 Make changes
-    └─ chunk sidecar sync + chunk validate --remote   (or locally: chunk validate)
+    └─ chonk sidecar sync + chonk validate --remote   (or locally: chonk validate)
 
 Before committing
-    └─ Hook runs chunk validate automatically
+    └─ Hook runs chonk validate automatically
 
 Ask for a review
-    └─ "chunk review" → agent applies team standards → filtered findings
+    └─ "chonk review" → agent applies team standards → filtered findings
 
 Push
 ```

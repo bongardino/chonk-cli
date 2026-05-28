@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
 )
 
 // Prompts provides the interactive UI operations needed to collect run config.
@@ -176,7 +176,7 @@ func collectDefinitions(prompts Prompts) (map[string]RunDefinition, error) {
 			DefaultBranch: defaultBranch,
 		}
 		if envID != "" {
-			def.ChunkEnvironmentID = &envID
+			def.chonkEnvironmentID = &envID
 		}
 
 		definitions[name] = def

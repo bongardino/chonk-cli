@@ -16,15 +16,15 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/gitremote"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/session"
-	"github.com/CircleCI-Public/chunk-cli/internal/sidecar"
-	"github.com/CircleCI-Public/chunk-cli/internal/tui"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
-	"github.com/CircleCI-Public/chunk-cli/internal/validate"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/gitremote"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/session"
+	"github.com/CircleCI-Public/chonk-cli/internal/sidecar"
+	"github.com/CircleCI-Public/chonk-cli/internal/tui"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/validate"
 )
 
 func newStatusFunc(streams iostream.Streams) iostream.StatusFunc {
@@ -112,13 +112,13 @@ func newValidateCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&opts.remote, "remote", false, "Run on active sidecar, or create one if none is set")
 	cmd.Flags().StringVar(&opts.sidecarID, "sidecar-id", "", "Sidecar ID for remote execution")
 	cmd.Flags().StringVar(&opts.orgID, "org-id", "", "Organization ID (used when creating a new sidecar)")
-	cmd.Flags().StringVar(&opts.identityFile, "identity-file", "", "SSH identity file (uses ssh-agent or ~/.ssh/chunk_ai when omitted)")
+	cmd.Flags().StringVar(&opts.identityFile, "identity-file", "", "SSH identity file (uses ssh-agent or ~/.ssh/chonk_ai when omitted)")
 	cmd.Flags().StringVar(&opts.workdir, "workdir", "", "Working directory on sidecar (reads from sidecar.json, defaults to ./workspace)")
 	cmd.Flags().BoolVar(&opts.dryRun, "dry-run", false, "Show commands without executing")
 	cmd.Flags().BoolVar(&opts.list, "list", false, "List all configured commands")
 	cmd.Flags().BoolVar(&opts.jsonOut, "json", false, "Output as JSON (only applies with --list)")
 	cmd.Flags().StringVar(&opts.inlineCmd, "cmd", "", "Run an inline command instead of config")
-	cmd.Flags().BoolVar(&opts.save, "save", false, "Save --cmd to .chunk/config.json")
+	cmd.Flags().BoolVar(&opts.save, "save", false, "Save --cmd to .chonk/config.json")
 	cmd.Flags().StringVar(&opts.projectDir, "project", "", "Override project directory")
 	cmd.Flags().StringArrayVarP(&opts.envVarsFlag, "env", "e", nil, "KEY=VALUE pairs to set in remote sidecar session (repeatable)")
 	cmd.Flags().StringVar(&opts.envFile, "env-file", defaultEnvFile, "Env file to load (default: .env.local; pass a path to override)")
@@ -140,8 +140,8 @@ func initHook(ctx context.Context, hook *hookContext, workDir string, streams io
 	// Route stdout to stderr so all output appears in the Stop
 	// hook feedback block that Claude Code shows the agent.
 	streams = iostream.Streams{Out: streams.Err, Err: streams.Err}
-	if validate.HooksDisabled(workDir, os.Getenv(config.EnvChunkHooksDisabled) != "") {
-		streams.ErrPrintln("chunk validate: hooks are disabled — skipping validation")
+	if validate.HooksDisabled(workDir, os.Getenv(config.EnvchonkHooksDisabled) != "") {
+		streams.ErrPrintln("chonk validate: hooks are disabled — skipping validation")
 		return ctx, streams, false, validate.NewHookExitError(1)
 	}
 	if !validate.HasGitChanges(workDir) {
@@ -204,7 +204,7 @@ func runValidateCmdE(cmd *cobra.Command, args []string, opts *validateOpts) erro
 	if (err != nil || !cfg.HasCommands()) && opts.inlineCmd == "" {
 		return &userError{
 			msg:        "No validate commands configured.",
-			suggestion: "Run 'chunk init' first.",
+			suggestion: "Run 'chonk init' first.",
 			errMsg:     "no validate commands configured",
 		}
 	}
@@ -300,9 +300,9 @@ func runValidate(ctx context.Context, client *circleci.Client, rc config.Resolve
 		}
 		if save {
 			if err := config.SaveCommand(workDir, cmdName, inlineCmd); err != nil {
-				return &userError{msg: "Could not save command to .chunk/config.json.", err: err}
+				return &userError{msg: "Could not save command to .chonk/config.json.", err: err}
 			}
-			streams.ErrPrintf("%s\n", ui.Success(fmt.Sprintf("Saved %s to .chunk/config.json", cmdName)))
+			streams.ErrPrintf("%s\n", ui.Success(fmt.Sprintf("Saved %s to .chonk/config.json", cmdName)))
 		}
 		if sidecarID != "" && allRemote {
 			execFn, dest, err := openSSHSession(ctx, client, sidecarID, identityFile, workdir, envVars, rc)
@@ -348,7 +348,7 @@ func runValidate(ctx context.Context, client *circleci.Client, rc config.Resolve
 			if !term.IsTerminal(int(os.Stdin.Fd())) {
 				return &userError{
 					msg:        fmt.Sprintf("Command %q is not configured.", name),
-					suggestion: "Add it to .chunk/config.json.",
+					suggestion: "Add it to .chonk/config.json.",
 					errMsg:     fmt.Sprintf("command %q is not configured", name),
 				}
 			}
@@ -365,9 +365,9 @@ func runValidate(ctx context.Context, client *circleci.Client, rc config.Resolve
 				return &userError{msg: "No command entered.", errMsg: "no command entered"}
 			}
 			if err := config.SaveCommand(workDir, name, input); err != nil {
-				return &userError{msg: "Could not save command to .chunk/config.json.", err: err}
+				return &userError{msg: "Could not save command to .chonk/config.json.", err: err}
 			}
-			streams.ErrPrintf("%s\n", ui.Success(fmt.Sprintf("Saved %s to .chunk/config.json", name)))
+			streams.ErrPrintf("%s\n", ui.Success(fmt.Sprintf("Saved %s to .chonk/config.json", name)))
 			var err error
 			cfg, err = config.LoadProjectConfig(workDir)
 			if err != nil {
@@ -486,11 +486,11 @@ func runSplitCommands(ctx context.Context, client *circleci.Client, sidecarID st
 			if freshlyCreated {
 				return newUserError(fmt.Sprintf("Workspace not found on newly created sidecar %s.", sidecarID)).
 					withCode("sidecar.workspace_missing").
-					withSuggestion("Run 'chunk sidecar env build' to prepare the workspace.").
+					withSuggestion("Run 'chonk sidecar env build' to prepare the workspace.").
 					withExitCode(ExitNotFound).
 					wrap(wsErr)
 			}
-			streams.ErrPrintf("warning: %v (%q); run 'chunk sidecar env build' to set up the workspace; running %s locally instead\n", wsErr, dest, commandNames(remoteCfg.Commands))
+			streams.ErrPrintf("warning: %v (%q); run 'chonk sidecar env build' to set up the workspace; running %s locally instead\n", wsErr, dest, commandNames(remoteCfg.Commands))
 			localCfg.Commands = append(remoteCfg.Commands, localCfg.Commands...)
 		} else {
 			runErr = validate.RunRemote(ctx, execFn, remoteCfg, "", dest, statusFn, streams)
@@ -559,7 +559,7 @@ func resolveSidecar(ctx context.Context, client *circleci.Client, sidecarID *str
 		// from the stored snapshot so remote commands get the prepared environment.
 		created, err := resolveOrCreateSidecarID(ctx, client, sidecarID, orgID, image, workDir, streams)
 		if err != nil {
-			streams.ErrPrintf("warning: no sandbox available (%v); run 'chunk config set orgID <id>' to enable remote validation, running locally instead\n", err)
+			streams.ErrPrintf("warning: no sandbox available (%v); run 'chonk config set orgID <id>' to enable remote validation, running locally instead\n", err)
 		}
 		return created
 	}
@@ -595,7 +595,7 @@ func resolveOrCreateSidecarID(ctx context.Context, client *circleci.Client, side
 		}
 		return false, &userError{
 			msg:        "Could not create a sandbox.",
-			suggestion: "Check your network connection or run 'chunk sidecar create' manually.",
+			suggestion: "Check your network connection or run 'chonk sidecar create' manually.",
 			err:        err,
 		}
 	}
@@ -666,7 +666,7 @@ func mapValidateError(err error) error {
 	if errors.Is(err, validate.ErrNotConfigured) {
 		return &userError{
 			msg:        "No validate commands configured.",
-			suggestion: "Run 'chunk init' first.",
+			suggestion: "Run 'chonk init' first.",
 			err:        err,
 		}
 	}

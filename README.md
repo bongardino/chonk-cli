@@ -1,15 +1,15 @@
-# chunk
+# chonk
 
-CLI for [Chunk](https://chunk.ai/) — inner loop validation and AI-ready code review context for software teams building with AI agents. The chunk CLI currently has two main capabilities:
+CLI for [chonk](https://chonk.ai/) — inner loop validation and AI-ready code review context for software teams building with AI agents. The chonk CLI currently has two main capabilities:
 
-- **Chunk sidecars** — lightweight microVM environments that run alongside your AI agent and validate changes in the inner loop before they reach CI
+- **chonk sidecars** — lightweight microVM environments that run alongside your AI agent and validate changes in the inner loop before they reach CI
 - **build-prompt** — mines PR review comments from your GitHub org and uses Claude to generate a context file tuned to your team's code review standards
 
-## Why chunk?
+## Why chonk?
 
 As AI churns out more and more code, CI pipelines get flooded with commits that haven't been well validated. Failures surface late, forcing expensive re-prompting cycles and slowing delivery.
 
-Chunk sidecars fix this by running lightweight microbuilds to validate inside the inner loop — while the agent is still working — ensuring basic checks pass before anything hits CI. Save the CI for the integration and release work that gets code to production.
+chonk sidecars fix this by running lightweight microbuilds to validate inside the inner loop — while the agent is still working — ensuring basic checks pass before anything hits CI. Save the CI for the integration and release work that gets code to production.
 
 The build-prompt command complements this by capturing your team's real review patterns and turning them into agent context, so the code agents write reflects your standards from the start.
 
@@ -20,7 +20,7 @@ The build-prompt command complements this by capturing your team's real review p
 ## Installation
 
 ```bash
-brew install CircleCI-Public/circleci/chunk
+brew install CircleCI-Public/circleci/chonk
 ```
 
 ## Quick Start
@@ -31,17 +31,17 @@ Initialize your project for hook automation and validation:
 
 ```bash
 # Detect test commands, configure hooks, set up .claude/settings.json
-chunk init
+chonk init
 
 # Run configured validations
-chunk validate              # all commands
-chunk validate tests        # specific command
-chunk validate --list       # list configured commands
+chonk validate              # all commands
+chonk validate tests        # specific command
+chonk validate --list       # list configured commands
 ```
 
 ### Agent Onboarding for Sidecars (Preferred method)
 
-Chunk init will install skills for working with Chunk sidecars. After the init, start a claude session and run `/chunk-sidecars` and your agent will create a sidecar and configure it for use running tests and creating snapshots of good Chunk sidecars.
+chonk init will install skills for working with chonk sidecars. After the init, start a claude session and run `/chonk-sidecars` and your agent will create a sidecar and configure it for use running tests and creating snapshots of good chonk sidecars.
 
 ### Manual setup
 
@@ -51,18 +51,18 @@ Create and work in cloud sidecar environments. Sidecars are available to all Cir
 
 ```bash
 # Authenticate
-chunk auth set circleci
+chonk auth set circleci
 
 # Create a sidecar (sets it as active automatically)
-chunk sidecar create --name my-sidecar
+chonk sidecar create --name my-sidecar
 
 # Sync local files and validate remotely
-chunk sidecar sync
-chunk validate --remote
+chonk sidecar sync
+chonk validate --remote
 
 # SSH in interactively or run a one-off command
-chunk sidecar ssh
-chunk sidecar ssh -- make test
+chonk sidecar ssh
+chonk sidecar ssh -- make test
 ```
 
 ##### Active sidecar
@@ -70,9 +70,9 @@ chunk sidecar ssh -- make test
 Most sidecar commands operate on the *active* sidecar so you don't have to pass `--sidecar-id` every time:
 
 ```bash
-chunk sidecar use <id>      # set active sidecar
-chunk sidecar current       # show which sidecar is active
-chunk sidecar forget        # clear the active sidecar
+chonk sidecar use <id>      # set active sidecar
+chonk sidecar current       # show which sidecar is active
+chonk sidecar forget        # clear the active sidecar
 ```
 
 ##### Environment Detection and Setup
@@ -81,10 +81,10 @@ Auto-detect your tech stack, install dependencies, and snapshot the result so fu
 
 ```bash
 # Detect environment, run install steps, and create a snapshot
-chunk sidecar setup --name my-sidecar
+chonk sidecar setup --name my-sidecar
 
 # Or build a local Docker test image from the detected environment
-chunk sidecar env | chunk sidecar build --dir .
+chonk sidecar env | chonk sidecar build --dir .
 ```
 
 ##### Snapshots
@@ -92,13 +92,13 @@ chunk sidecar env | chunk sidecar build --dir .
 Capture a configured environment so future sidecars start from a known-good state:
 
 ```bash
-chunk sidecar snapshot list
-chunk sidecar snapshot create --name checkpoint
+chonk sidecar snapshot list
+chonk sidecar snapshot create --name checkpoint
 # Later:
-chunk sidecar create --name new-sidecar --image <snapshot-id>
+chonk sidecar create --name new-sidecar --image <snapshot-id>
 ```
 
-**Note:** `snapshot create` consumes the source sidecar — it is deleted once the snapshot is captured and cannot be reused. To resume work, launch a new sidecar from the snapshot with `chunk sidecar create --image <snapshot-id>`. Use `chunk sidecar snapshot list` to look up snapshot IDs for your org.
+**Note:** `snapshot create` consumes the source sidecar — it is deleted once the snapshot is captured and cannot be reused. To resume work, launch a new sidecar from the snapshot with `chonk sidecar create --image <snapshot-id>`. Use `chonk sidecar snapshot list` to look up snapshot IDs for your org.
 
 ### Context Generation
 
@@ -106,34 +106,34 @@ Generate a review context prompt from your org's GitHub PR comments:
 
 ```bash
 # From inside a git repo — org and repos are auto-detected
-chunk build-prompt
+chonk build-prompt
 
 # Or specify explicitly
-chunk build-prompt --org myorg --repos api,backend --top 10
+chonk build-prompt --org myorg --repos api,backend --top 10
 
-# Output lands in .chunk/context/review-prompt.md
+# Output lands in .chonk/context/review-prompt.md
 
 # Install review skills for Claude Code, Codex, and Cursor
-chunk skill install
+chonk skill install
 ```
 
 ## Commands
 
 ```
-chunk auth set|status|remove               Authentication
-chunk sidecar list|create|exec|ssh         Manage cloud sidecar environments
-chunk sidecar sync|env|build               Sync files, detect env, build images
-chunk sidecar use|current|forget           Manage active sidecar
-chunk sidecar setup                        Detect env and install deps
-chunk sidecar snapshot create|get|list     Manage sidecar snapshots
-chunk init                                 Initialize project configuration
-chunk validate [name]                      Run quality checks
-chunk hook disable|enable|status           Manage hook execution
-chunk skill install|list                   Manage AI agent skills
-chunk task config|run                      Configure and trigger CI tasks
-chunk build-prompt                         Generate review context from PR comments
-chunk completion install|uninstall         Shell completions
-chunk upgrade                              Update CLI
+chonk auth set|status|remove               Authentication
+chonk sidecar list|create|exec|ssh         Manage cloud sidecar environments
+chonk sidecar sync|env|build               Sync files, detect env, build images
+chonk sidecar use|current|forget           Manage active sidecar
+chonk sidecar setup                        Detect env and install deps
+chonk sidecar snapshot create|get|list     Manage sidecar snapshots
+chonk init                                 Initialize project configuration
+chonk validate [name]                      Run quality checks
+chonk hook disable|enable|status           Manage hook execution
+chonk skill install|list                   Manage AI agent skills
+chonk task config|run                      Configure and trigger CI tasks
+chonk build-prompt                         Generate review context from PR comments
+chonk completion install|uninstall         Shell completions
+chonk upgrade                              Update CLI
 ```
 
 See [docs/CLI.md](docs/CLI.md) for the full command and flag reference.
@@ -179,7 +179,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete environment va
 ### Building
 
 ```bash
-task build              # Build binary -> dist/chunk
+task build              # Build binary -> dist/chonk
 task test               # Run tests
 task lint               # Run linters
 task acceptance-test    # Run acceptance tests
@@ -191,7 +191,7 @@ To build and install from source into `~/.local/bin` (make sure it's on your `PA
 task dev-install
 ```
 
-Acceptance tests that clone repositories are skipped by default. Set `CHUNK_ENV_BUILDER_ACCEPTANCE=1` to enable them. To avoid re-cloning on repeated runs, set `CHUNK_SIDECAR_CACHE_DIR` to a persistent directory.
+Acceptance tests that clone repositories are skipped by default. Set `chonk_ENV_BUILDER_ACCEPTANCE=1` to enable them. To avoid re-cloning on repeated runs, set `chonk_SIDECAR_CACHE_DIR` to a persistent directory.
 
 ---
 

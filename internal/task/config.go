@@ -19,7 +19,7 @@ var uuidRegex = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
 type RunDefinition struct {
 	DefinitionID       string  `json:"definition_id"`
 	Description        string  `json:"description,omitempty"`
-	ChunkEnvironmentID *string `json:"chunk_environment_id"`
+	chonkEnvironmentID *string `json:"chonk_environment_id"`
 	DefaultBranch      string  `json:"default_branch"`
 }
 
@@ -36,7 +36,7 @@ type RunConfig struct {
 }
 
 func LoadRunConfig(workDir string) (*RunConfig, error) {
-	path := filepath.Join(workDir, ".chunk", "run.json")
+	path := filepath.Join(workDir, ".chonk", "run.json")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("could not read run.json configuration: %w", err)
@@ -49,12 +49,12 @@ func LoadRunConfig(workDir string) (*RunConfig, error) {
 }
 
 // GetDefinitionByNameOrID looks up a definition by name first, then checks
-// if the input is a raw UUID. Returns the definition ID, the chunk environment ID,
+// if the input is a raw UUID. Returns the definition ID, the chonk environment ID,
 // and the default branch.
 func GetDefinitionByNameOrID(cfg *RunConfig, nameOrID string) (string, *string, string, error) {
 	// Try name lookup first
 	if def, ok := cfg.Definitions[nameOrID]; ok {
-		return def.DefinitionID, def.ChunkEnvironmentID, def.DefaultBranch, nil
+		return def.DefinitionID, def.chonkEnvironmentID, def.DefaultBranch, nil
 	}
 
 	// Check if it's a raw UUID
@@ -65,11 +65,11 @@ func GetDefinitionByNameOrID(cfg *RunConfig, nameOrID string) (string, *string, 
 	return "", nil, "", fmt.Errorf("unknown definition %q, available: %s", nameOrID, availableDefinitions(cfg))
 }
 
-// SaveRunConfig writes run config to .chunk/run.json.
+// SaveRunConfig writes run config to .chonk/run.json.
 func SaveRunConfig(workDir string, cfg *RunConfig) error {
-	dir := filepath.Join(workDir, ".chunk")
+	dir := filepath.Join(workDir, ".chonk")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return fmt.Errorf("create .chunk directory: %w", err)
+		return fmt.Errorf("create .chonk directory: %w", err)
 	}
 	data, err := json.MarshalIndent(cfg, "", "  ")
 	if err != nil {
@@ -92,9 +92,9 @@ func MapVcsTypeToOrgType(vcsType string) string {
 	return orgTypeCircleCI
 }
 
-// ConfigExists checks whether .chunk/run.json exists at the given root directory.
+// ConfigExists checks whether .chonk/run.json exists at the given root directory.
 func ConfigExists(rootDir string) bool {
-	path := filepath.Join(rootDir, ".chunk", "run.json")
+	path := filepath.Join(rootDir, ".chonk", "run.json")
 	_, err := os.Stat(path)
 	return err == nil
 }

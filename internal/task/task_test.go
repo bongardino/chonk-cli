@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
 )
 
 const testRunConfig = `{
@@ -19,12 +19,12 @@ const testRunConfig = `{
   "definitions": {
     "dev": {
       "definition_id": "def-aaa",
-      "chunk_environment_id": "env-bbb",
+      "chonk_environment_id": "env-bbb",
       "default_branch": "develop"
     },
     "prod": {
       "definition_id": "def-ccc",
-      "chunk_environment_id": null,
+      "chonk_environment_id": null,
       "default_branch": "main"
     }
   }
@@ -32,11 +32,11 @@ const testRunConfig = `{
 
 func writeConfig(t *testing.T, dir, content string) {
 	t.Helper()
-	chunkDir := filepath.Join(dir, ".chunk")
-	if err := os.MkdirAll(chunkDir, 0o755); err != nil {
+	chonkDir := filepath.Join(dir, ".chonk")
+	if err := os.MkdirAll(chonkDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(chunkDir, "run.json"), []byte(content), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(chonkDir, "run.json"), []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -121,16 +121,16 @@ func TestLoadRunConfig(t *testing.T) {
 	if dev.DefinitionID != "def-aaa" {
 		t.Fatalf("dev.DefinitionID = %q, want %q", dev.DefinitionID, "def-aaa")
 	}
-	if dev.ChunkEnvironmentID == nil || *dev.ChunkEnvironmentID != "env-bbb" {
-		t.Fatalf("dev.ChunkEnvironmentID = %v, want %q", dev.ChunkEnvironmentID, "env-bbb")
+	if dev.chonkEnvironmentID == nil || *dev.chonkEnvironmentID != "env-bbb" {
+		t.Fatalf("dev.chonkEnvironmentID = %v, want %q", dev.chonkEnvironmentID, "env-bbb")
 	}
 	if dev.DefaultBranch != "develop" {
 		t.Fatalf("dev.DefaultBranch = %q, want %q", dev.DefaultBranch, "develop")
 	}
 
 	prod := cfg.Definitions["prod"]
-	if prod.ChunkEnvironmentID != nil {
-		t.Fatalf("prod.ChunkEnvironmentID = %v, want nil", prod.ChunkEnvironmentID)
+	if prod.chonkEnvironmentID != nil {
+		t.Fatalf("prod.chonkEnvironmentID = %v, want nil", prod.chonkEnvironmentID)
 	}
 }
 
@@ -157,7 +157,7 @@ func TestGetDefinitionByNameOrID(t *testing.T) {
 		Definitions: map[string]RunDefinition{
 			"dev": {
 				DefinitionID:       "def-aaa",
-				ChunkEnvironmentID: strPtr("env-bbb"),
+				chonkEnvironmentID: strPtr("env-bbb"),
 				DefaultBranch:      "develop",
 			},
 			"prod": {
@@ -261,7 +261,7 @@ func testCfg() *RunConfig {
 		Definitions: map[string]RunDefinition{
 			"dev": {
 				DefinitionID:       "def-aaa",
-				ChunkEnvironmentID: strPtr("env-bbb"),
+				chonkEnvironmentID: strPtr("env-bbb"),
 				DefaultBranch:      "develop",
 			},
 		},
@@ -310,8 +310,8 @@ func TestTriggerRunHappyPath(t *testing.T) {
 	if body["checkout_branch"] != "develop" {
 		t.Fatalf("checkout_branch = %v, want develop", body["checkout_branch"])
 	}
-	if body["trigger_source"] != "chunk-cli" {
-		t.Fatalf("trigger_source = %v, want chunk-cli", body["trigger_source"])
+	if body["trigger_source"] != "chonk-cli" {
+		t.Fatalf("trigger_source = %v, want chonk-cli", body["trigger_source"])
 	}
 
 	params := body["parameters"].(map[string]interface{})
@@ -438,8 +438,8 @@ func TestTriggerRunEnvIDIncluded(t *testing.T) {
 			if err := json.Unmarshal(r.Body, &body); err != nil {
 				t.Fatalf("unmarshal: %v", err)
 			}
-			if body["chunk_environment_id"] != "env-bbb" {
-				t.Fatalf("chunk_environment_id = %v, want env-bbb", body["chunk_environment_id"])
+			if body["chonk_environment_id"] != "env-bbb" {
+				t.Fatalf("chonk_environment_id = %v, want env-bbb", body["chonk_environment_id"])
 			}
 			return
 		}

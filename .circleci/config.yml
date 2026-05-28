@@ -73,9 +73,9 @@ jobs:
                 name: Verify skill content is embedded
                 command: |
                   mkdir -p ~/.claude
-                  ./dist/chunk skill install
+                  ./dist/chonk skill install
                   echo "OK: skill content embedded correctly"
-                  head -5 ~/.claude/skills/chunk-review/SKILL.md
+                  head -5 ~/.claude/skills/chonk-review/SKILL.md
 
 workflows:
   ci:
@@ -84,10 +84,10 @@ workflows:
       - lint
       - test:
           context:
-            - chunk-cli-test
+            - chonk-cli-test
       - acceptance-test:
           context:
-            - chunk-cli-test
+            - chonk-cli-test
       - build-smoke-test:
           requires:
             - shellcheck/check

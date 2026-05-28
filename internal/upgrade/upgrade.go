@@ -16,7 +16,7 @@ import (
 
 const (
 	repoOwner      = "CircleCI-Public"
-	repoName       = "chunk-cli"
+	repoName       = "chonk-cli"
 	maxArchiveSize = 100 << 20 // 100 MB
 )
 
@@ -36,7 +36,7 @@ func isBrewManaged(path string) bool {
 
 func Run(out io.Writer, client *http.Client, apiBase, installPath string) error {
 	if isBrewManaged(installPath) {
-		return fmt.Errorf("chunk is managed by Homebrew — upgrade with: brew upgrade chunk-cli")
+		return fmt.Errorf("chonk is managed by Homebrew — upgrade with: brew upgrade chonk-cli")
 	}
 
 	rel, err := fetchLatestRelease(client, apiBase)
@@ -56,7 +56,7 @@ func Run(out io.Writer, client *http.Client, apiBase, installPath string) error 
 		return fmt.Errorf("no release asset found for platform (%s)", assetName)
 	}
 
-	_, _ = fmt.Fprintf(out, "Downloading chunk %s...\n", rel.TagName)
+	_, _ = fmt.Fprintf(out, "Downloading chonk %s...\n", rel.TagName)
 	if err := downloadAndReplace(client, downloadURL, installPath); err != nil {
 		return fmt.Errorf("install update: %w", err)
 	}
@@ -99,7 +99,7 @@ func PlatformAssetName() string {
 	if archName == "amd64" {
 		archName = "x86_64"
 	}
-	return fmt.Sprintf("chunk-cli_%s_%s.tar.gz", osName, archName)
+	return fmt.Sprintf("chonk-cli_%s_%s.tar.gz", osName, archName)
 }
 
 func downloadAndReplace(client *http.Client, url, installPath string) error {
@@ -128,12 +128,12 @@ func downloadAndReplace(client *http.Client, url, installPath string) error {
 		if err != nil {
 			return fmt.Errorf("read tar: %w", err)
 		}
-		if filepath.Base(hdr.Name) != "chunk" {
+		if filepath.Base(hdr.Name) != "chonk" {
 			continue
 		}
 
 		dir := filepath.Dir(installPath)
-		tmp, err := os.CreateTemp(dir, "chunk-*.tmp")
+		tmp, err := os.CreateTemp(dir, "chonk-*.tmp")
 		if err != nil {
 			return fmt.Errorf("create temp file: %w", err)
 		}
@@ -158,5 +158,5 @@ func downloadAndReplace(client *http.Client, url, installPath string) error {
 		return nil
 	}
 
-	return fmt.Errorf("chunk binary not found in archive")
+	return fmt.Errorf("chonk binary not found in archive")
 }

@@ -1,14 +1,14 @@
 ---
-name: chunk-testing-gaps
+name: chonk-testing-gaps
 description: >-
-  Use when asked to "find testing gaps", "chunk testing-gaps", "mutation test",
+  Use when asked to "find testing gaps", "chonk testing-gaps", "mutation test",
   "mutate this code", "test mutation coverage", or "find surviving mutants".
   Runs a 4-stage mutation testing process: discovery, validation via git
   worktrees and CI, production cross-reference, and risk assessment.
 version: 1.0.0
 ---
 
-# Chunk Mutate Skill
+# chonk Mutate Skill
 
 Perform mutation testing on the current codebase to find gaps in test coverage.
 
@@ -71,7 +71,7 @@ For each candidate, record:
 
 For each candidate mutation:
 
-1. Create a git worktree on a new branch named `chunk/mut-<NUMBER>-<short-kebab-description>` (e.g. `chunk/mut-042-remove-auth-check`).
+1. Create a git worktree on a new branch named `chonk/mut-<NUMBER>-<short-kebab-description>` (e.g. `chonk/mut-042-remove-auth-check`).
 2. Apply the mutation.
 3. Run static analysis: linter, type checks, compilation — use the project's standard tooling (`./do`, `Taskfile`, or whatever is configured). If the project has no local tooling, check CI config for what tools are used and attempt to run them locally. **Do not install missing tools without prompting.**
 4. Run targeted local tests: tests in the mutated package/module that reference the mutated function or type. For Go, use the race detector and a 1-minute timeout (`-race -timeout 1m`). If tests take longer than 1 minute, consider the mutation viable and move on.
@@ -90,8 +90,8 @@ Once all CI pipelines have completed, produce a summary table:
 
 | # | Mutation | File | Line | Branch Link | Status |
 |---|----------|------|------|-------------|--------|
-| MUT-001 | Inverted auth check | `pkg/auth/verify.go` | 42 | `chunk/mut-001-invert-auth` | Survivor |
-| MUT-002 | Removed nil guard | `pkg/api/handler.go` | 118 | `chunk/mut-002-rm-nil-guard` | Killed (CI) |
+| MUT-001 | Inverted auth check | `pkg/auth/verify.go` | 42 | `chonk/mut-001-invert-auth` | Survivor |
+| MUT-002 | Removed nil guard | `pkg/api/handler.go` | 118 | `chonk/mut-002-rm-nil-guard` | Killed (CI) |
 
 Include links to the branch in the VCS for each mutation.
 

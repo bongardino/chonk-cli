@@ -1,11 +1,11 @@
 # CLI Command Tree
 
-Complete command reference for the `chunk` CLI.
+Complete command reference for the `chonk` CLI.
 
 ## Command Tree
 
 ```
-chunk
+chonk
 ├── auth
 │   ├── set <provider>               # Store credential (circleci | anthropic | github)
 │   ├── status                      # Check authentication status (CircleCI, Anthropic, GitHub)
@@ -16,7 +16,7 @@ chunk
 │   --repos <items>                 # Comma-separated repo names
 │   --top <n>                       # Top reviewers to include (default: 5)
 │   --since <YYYY-MM-DD>            # Start date (default: 3 months ago)
-│   --output <path>                 # Output path (default: .chunk/context/review-prompt.md)
+│   --output <path>                 # Output path (default: .chonk/context/review-prompt.md)
 │   --max-comments <n>              # Max comments per reviewer (0 = no limit)
 │   --analyze-model <model>         # Model for analysis step
 │   --prompt-model <model>          # Model for prompt generation step
@@ -44,7 +44,7 @@ chunk
 │   │   --new-branch                # Create a new branch
 │   │   --no-pipeline-as-tool       # Disable pipeline-as-tool mode
 │   │   --json                      # Output as JSON
-│   └── config                      # Set up .chunk/run.json for this repository
+│   └── config                      # Set up .chonk/run.json for this repository
 │       --force                     # Overwrite existing configuration without confirmation
 │
 ├── skill
@@ -99,7 +99,7 @@ chunk
 │   │   --workdir <path>            # Destination path on sidecar (auto-detected when omitted)
 │   ├── env                         # Detect tech stack and print environment spec as JSON
 │   │   --dir <path>                # Directory to analyse (default: .)
-│   │   --no-save                   # Print only, do not save to .chunk/config.json
+│   │   --no-save                   # Print only, do not save to .chonk/config.json
 │   ├── build                       # Generate Dockerfile and build test image from env spec
 │   │   --dir <path>                # Directory to write Dockerfile.test and build from
 │   │   --tag <tag>                 # Image tag (e.g. myapp:latest)
@@ -123,10 +123,10 @@ chunk
 │           --org-id <id>           # Organization ID
 │           --json                  # Output as JSON
 │
-├── hook                            # Manage chunk hook execution
+├── hook                            # Manage chonk hook execution
 │   --project <path>                # Override project directory
-│   ├── disable                     # Disable chunk validate hooks
-│   ├── enable                      # Re-enable chunk validate hooks
+│   ├── disable                     # Disable chonk validate hooks
+│   ├── enable                      # Re-enable chonk validate hooks
 │   └── status                      # Show whether hooks are enabled or disabled
 │
 ├── completion
@@ -144,32 +144,32 @@ chunk
 - `build-prompt --since` defaults to 3 months before the current date.
 - `task run` defaults to pipeline-as-tool mode; use `--no-pipeline-as-tool`
   to disable.
-- `config set` user keys: `model`. Project keys (`.chunk/config.json`): `orgID`,
-  `validation.sidecarImage`. Credentials use `chunk auth set`, not `config set`.
+- `config set` user keys: `model`. Project keys (`.chonk/config.json`): `orgID`,
+  `validation.sidecarImage`. Credentials use `chonk auth set`, not `config set`.
 - **Org ID resolution** for `sidecar create`, `sidecar list`, and other sidecar
   subcommands that need an org (in order): `--org-id` flag → `CIRCLECI_ORG_ID`
-  env var → `orgID` in `.chunk/config.json` → interactive org picker (TTY only).
+  env var → `orgID` in `.chonk/config.json` → interactive org picker (TTY only).
   Non-interactive sessions (agents, CI) should set `orgID` in project config or
   pass `--org-id` / `CIRCLECI_ORG_ID`.
-- `chunk init` uses Claude to auto-detect the test command for the project.
+- `chonk init` uses Claude to auto-detect the test command for the project.
   It generates `.claude/settings.json` with pre-commit hooks. It never touches
   CircleCI — tokens are prompted inline only when a command actually needs them.
 - Commands that require a CircleCI token (`task run`, `task config`, `sidecar *`,
   `validate --sidecar-id`) prompt for it inline at the point of need rather than
   failing with an error.
-- `chunk auth set github` stores a GitHub token in the config file; previously
+- `chonk auth set github` stores a GitHub token in the config file; previously
   only the `GITHUB_TOKEN` environment variable was supported.
-- `chunk hook disable` creates a `.chunk/hooks-disabled` sentinel file inspected by the `chunk validate` Stop hook; `hook enable` removes it. Stop-hook validation is also disabled when `CHUNK_HOOKS_DISABLED` is set in the environment.
+- `chonk hook disable` creates a `.chonk/hooks-disabled` sentinel file inspected by the `chonk validate` Stop hook; `hook enable` removes it. Stop-hook validation is also disabled when `chonk_HOOKS_DISABLED` is set in the environment.
 
 ## Config keys
 
 | Key | Scope | Description |
 |-----|-------|-------------|
-| `model` | user config (`~/.config/chunk/config.json`) | Claude model override |
-| `orgID` | `.chunk/config.json` | CircleCI organization ID for sidecar subcommands |
-| `validation.sidecarImage` | `.chunk/config.json` | Snapshot or image ID for sidecar bootstrap and validate |
+| `model` | user config (`~/.config/chonk/config.json`) | Claude model override |
+| `orgID` | `.chonk/config.json` | CircleCI organization ID for sidecar subcommands |
+| `validation.sidecarImage` | `.chonk/config.json` | Snapshot or image ID for sidecar bootstrap and validate |
 
-`chunk config show` displays resolved user credentials and, when run from a
+`chonk config show` displays resolved user credentials and, when run from a
 project directory, the resolved `orgID` (env var takes precedence over project
 config).
 

@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	servicePrefix = "com.circleci.chunk:"
+	servicePrefix = "com.circleci.chonk:"
 
 	// SourceKeychain is the source label used when a value comes from the system keychain.
 	SourceKeychain = "System keychain"
@@ -39,7 +39,7 @@ var ErrNotFound = errors.New("credential not found in keychain")
 func username() string {
 	u, err := user.Current()
 	if err != nil {
-		return "chunk"
+		return "chonk"
 	}
 	return u.Username
 }

@@ -41,7 +41,7 @@ type TriggerRunRequest struct {
 	DefinitionID       string                 `json:"definition_id"`
 	CheckoutBranch     string                 `json:"checkout_branch"`
 	TriggerSource      string                 `json:"trigger_source"`
-	ChunkEnvironmentID *string                `json:"chunk_environment_id"`
+	chonkEnvironmentID *string                `json:"chonk_environment_id"`
 	Parameters         map[string]interface{} `json:"parameters"`
 	Stats              *TriggerRunStats       `json:"stats,omitempty"`
 }

@@ -9,16 +9,16 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/binary"
-	testenv "github.com/CircleCI-Public/chunk-cli/internal/testing/env"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/gitrepo"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/binary"
+	testenv "github.com/CircleCI-Public/chonk-cli/internal/testing/env"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/gitrepo"
 )
 
-// readInitConfig is a helper that reads and parses .chunk/config.json from workDir.
+// readInitConfig is a helper that reads and parses .chonk/config.json from workDir.
 func readInitConfig(t *testing.T, workDir string) map[string]interface{} {
 	t.Helper()
-	data, err := os.ReadFile(filepath.Join(workDir, ".chunk", "config.json"))
-	assert.NilError(t, err, "expected .chunk/config.json to exist")
+	data, err := os.ReadFile(filepath.Join(workDir, ".chonk", "config.json"))
+	assert.NilError(t, err, "expected .chonk/config.json to exist")
 	var cfg map[string]interface{}
 	assert.NilError(t, json.Unmarshal(data, &cfg))
 	return cfg
@@ -73,9 +73,9 @@ func TestInitWritesVCSConfig(t *testing.T) {
 
 	assert.Equal(t, result.ExitCode, 0, "stdout: %s\nstderr: %s", result.Stdout, result.Stderr)
 
-	configPath := filepath.Join(workDir, ".chunk", "config.json")
+	configPath := filepath.Join(workDir, ".chonk", "config.json")
 	data, err := os.ReadFile(configPath)
-	assert.NilError(t, err, "expected .chunk/config.json to exist")
+	assert.NilError(t, err, "expected .chonk/config.json to exist")
 
 	var cfg map[string]interface{}
 	assert.NilError(t, json.Unmarshal(data, &cfg))
@@ -98,9 +98,9 @@ func TestInitSkipAllWritesOnlyVCS(t *testing.T) {
 
 	assert.Equal(t, result.ExitCode, 0, "stdout: %s\nstderr: %s", result.Stdout, result.Stderr)
 
-	configPath := filepath.Join(workDir, ".chunk", "config.json")
+	configPath := filepath.Join(workDir, ".chonk", "config.json")
 	data, err := os.ReadFile(configPath)
-	assert.NilError(t, err, "expected .chunk/config.json to exist")
+	assert.NilError(t, err, "expected .chonk/config.json to exist")
 
 	var cfg map[string]interface{}
 	assert.NilError(t, json.Unmarshal(data, &cfg))
@@ -150,10 +150,10 @@ func TestInitForcePreservesSkippedSections(t *testing.T) {
 	workDir := gitrepo.SetupGitRepo(t, "new-org", "new-repo")
 
 	// Write existing config with VCS and Commands.
-	chunkDir := filepath.Join(workDir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
+	chonkDir := filepath.Join(workDir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
 	existing := `{"vcs":{"org":"old-org","repo":"old-repo"},"commands":[{"name":"test","run":"echo test"}]}`
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte(existing), 0o644))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte(existing), 0o644))
 
 	env := testenv.NewTestEnv(t)
 	env.AnthropicKey = ""
@@ -165,7 +165,7 @@ func TestInitForcePreservesSkippedSections(t *testing.T) {
 
 	assert.Equal(t, result.ExitCode, 0, "stdout: %s\nstderr: %s", result.Stdout, result.Stderr)
 
-	data, err := os.ReadFile(filepath.Join(chunkDir, "config.json"))
+	data, err := os.ReadFile(filepath.Join(chonkDir, "config.json"))
 	assert.NilError(t, err)
 
 	var cfg map[string]interface{}

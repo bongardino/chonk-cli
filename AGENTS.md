@@ -1,11 +1,11 @@
 # AGENTS.md
 
-`chunk` is a Go CLI (built with cobra) that mines PR review comments from GitHub, analyzes them with Claude, and outputs a markdown prompt file tuned to a team's review patterns. Generated context goes in `.chunk/context/` for AI coding agents to pick up automatically.
+`chonk` is a Go CLI (built with cobra) that mines PR review comments from GitHub, analyzes them with Claude, and outputs a markdown prompt file tuned to a team's review patterns. Generated context goes in `.chonk/context/` for AI coding agents to pick up automatically.
 
 ## Common Commands
 
 ```bash
-task build              # Build binary → dist/chunk
+task build              # Build binary → dist/chonk
 task test               # Run all tests
 task acceptance-test    # Run acceptance tests
 task lint               # Run linters

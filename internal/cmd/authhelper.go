@@ -9,21 +9,21 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/anthropic"
-	"github.com/CircleCI-Public/chunk-cli/internal/authprompt"
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/github"
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/tui"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/anthropic"
+	"github.com/CircleCI-Public/chonk-cli/internal/authprompt"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/github"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/tui"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
 )
 
 const (
-	suggestionCircleCIAuth  = "Set " + config.EnvCircleToken + " or run 'chunk auth set circleci'."
-	suggestionAnthropicAuth = "Set " + config.EnvAnthropicAPIKey + " or run 'chunk auth set anthropic'."
-	suggestionGitHubAuth    = "Set " + config.EnvGitHubToken + " or run 'chunk auth set github'."
+	suggestionCircleCIAuth  = "Set " + config.EnvCircleToken + " or run 'chonk auth set circleci'."
+	suggestionAnthropicAuth = "Set " + config.EnvAnthropicAPIKey + " or run 'chonk auth set anthropic'."
+	suggestionGitHubAuth    = "Set " + config.EnvGitHubToken + " or run 'chonk auth set github'."
 )
 
 func insecureStorageFlag(cmd *cobra.Command) bool {

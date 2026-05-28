@@ -4,8 +4,8 @@
 # Build output
 bin/
 dist/
-/chunk
-/chunk-*
+/chonk
+/chonk-*
 
 # Binaries
 *.backup
@@ -31,14 +31,14 @@ PLANS.md
 .worktrees
 
 # sidecar sync scratch files
-.chunk/sidecar*.patch
+.chonk/sidecar*.patch
 
 # active sidecar tracking
-.chunk/sidecar.json
-.chunk/sidecar.*.json
+.chonk/sidecar.json
+.chonk/sidecar.*.json
 
 # hook disable sentinel
-.chunk/hooks-disabled
+.chonk/hooks-disabled
 
 # unikraft
 .unikraft/

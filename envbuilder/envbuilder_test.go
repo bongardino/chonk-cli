@@ -12,7 +12,7 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
 )
 
 // --- pure function tests ---

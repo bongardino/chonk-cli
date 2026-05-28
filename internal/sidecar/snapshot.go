@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/session"
+	"github.com/CircleCI-Public/chonk-cli/internal/session"
 )
 
 // ActiveSnapshot holds the most recently created snapshot for a project.

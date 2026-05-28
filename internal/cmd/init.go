@@ -11,15 +11,15 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/anthropic"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/gitremote"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/settings"
-	"github.com/CircleCI-Public/chunk-cli/internal/skills"
-	"github.com/CircleCI-Public/chunk-cli/internal/tui"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
-	"github.com/CircleCI-Public/chunk-cli/internal/validate"
+	"github.com/CircleCI-Public/chonk-cli/internal/anthropic"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/gitremote"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/settings"
+	"github.com/CircleCI-Public/chonk-cli/internal/skills"
+	"github.com/CircleCI-Public/chonk-cli/internal/tui"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/validate"
 )
 
 // confirmFunc asks the user a yes/no question. Matches tui.Confirm signature.
@@ -141,8 +141,8 @@ func writeSettingsExample(dir string, data []byte, streams iostream.Streams) err
 }
 
 var sidecarGitignoreEntries = []string{
-	".chunk/sidecar.json",
-	".chunk/sidecar.*.json",
+	".chonk/sidecar.json",
+	".chonk/sidecar.*.json",
 }
 
 // ensureGitignoreEntries appends sidecar tracking patterns to .gitignore if
@@ -178,7 +178,7 @@ func ensureGitignoreEntries(workDir string, streams iostream.Streams) error {
 		}
 	}
 
-	if _, err := f.WriteString("\n# chunk active sidecar tracking\n"); err != nil {
+	if _, err := f.WriteString("\n# chonk active sidecar tracking\n"); err != nil {
 		return err
 	}
 	for _, entry := range toAdd {
@@ -196,7 +196,7 @@ func installSkillsStep(streams iostream.Streams) {
 	if homeDir == "" {
 		return
 	}
-	for _, r := range skills.InstallByName(homeDir, "chunk-sidecar") {
+	for _, r := range skills.InstallByName(homeDir, "chonk-sidecar") {
 		if r.Skipped {
 			continue
 		}
@@ -248,7 +248,7 @@ func printTestSuitesHint(workDir string, streams iostream.Streams) {
 	streams.ErrPrintln("")
 	streams.ErrPrintln(ui.Bold("Next step: scaffold .circleci/test-suites.yml for Smarter Testing"))
 	streams.ErrPrintln(ui.Dim("  Ask your AI coding agent to scaffold .circleci/test-suites.yml — the"))
-	streams.ErrPrintln(ui.Dim("  chunk-sidecar skill covers the file shape and per-language patterns."))
+	streams.ErrPrintln(ui.Dim("  chonk-sidecar skill covers the file shape and per-language patterns."))
 	streams.ErrPrintln(ui.Dim("  Or rerun with --skip-test-suites=false to use built-in Go/pytest templates."))
 }
 
@@ -259,7 +259,7 @@ func newInitCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "init",
 		Short: "Initialize project configuration",
-		Long: `Set up .chunk/config.json with VCS and validate command configuration.
+		Long: `Set up .chonk/config.json with VCS and validate command configuration.
 
 Detects VCS org/repo from git remote, detects test commands, and generates
 hook config files.`,
@@ -288,8 +288,8 @@ hook config files.`,
 			if loadErr == nil && !force {
 				hasData := existingCfg.HasCommands() || existingCfg.VCS != nil
 				if hasData {
-					streams.ErrPrintln("Config already exists at .chunk/config.json")
-					streams.ErrPrintln(ui.Dim("To overwrite: chunk init --force"))
+					streams.ErrPrintln("Config already exists at .chonk/config.json")
+					streams.ErrPrintln(ui.Dim("To overwrite: chonk init --force"))
 					return nil
 				}
 			}
@@ -334,12 +334,12 @@ hook config files.`,
 			// Save config
 			if err := config.SaveProjectConfig(workDir, cfg); err != nil {
 				return &userError{
-					msg:        "Could not write .chunk/config.json.",
+					msg:        "Could not write .chonk/config.json.",
 					suggestion: suggestionCheckPerms,
 					err:        fmt.Errorf("write config: %w", err),
 				}
 			}
-			streams.ErrPrintln(ui.Success("Wrote .chunk/config.json"))
+			streams.ErrPrintln(ui.Success("Wrote .chonk/config.json"))
 
 			if err := ensureGitignoreEntries(workDir, streams); err != nil {
 				streams.ErrPrintf("%s\n", ui.Warning(fmt.Sprintf("Could not update .gitignore: %v", err)))

@@ -10,10 +10,10 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/sidecar"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/sidecar"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
 )
 
 func newClient(t *testing.T, serverURL string) *circleci.Client {
@@ -28,7 +28,7 @@ func TestOpenSessionDefaultKeyFallback(t *testing.T) {
 	srv := httptest.NewServer(cci)
 	defer srv.Close()
 
-	// Use a temp dir as HOME so ~/.ssh/chunk_ai definitely doesn't exist.
+	// Use a temp dir as HOME so ~/.ssh/chonk_ai definitely doesn't exist.
 	t.Setenv(config.EnvHome, t.TempDir())
 
 	cl := newClient(t, srv.URL)
@@ -37,7 +37,7 @@ func TestOpenSessionDefaultKeyFallback(t *testing.T) {
 	// Both identityFile and authSock are empty — should attempt default key path.
 	_, err := sidecar.OpenSession(ctx, cl, "sb-1", "", "")
 	assert.Assert(t, err != nil)
-	assert.Assert(t, strings.Contains(err.Error(), "chunk_ai"),
+	assert.Assert(t, strings.Contains(err.Error(), "chonk_ai"),
 		"expected default key name in error, got: %v", err)
 	assert.Assert(t, !strings.Contains(err.Error(), "SSH key not found: \n"),
 		"error should not reference empty path, got: %v", err)

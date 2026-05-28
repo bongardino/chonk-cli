@@ -10,16 +10,16 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/validate"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/validate"
 )
 
 func newHookCmd() *cobra.Command {
 	var projectDir string
 	cmd := &cobra.Command{
 		Use:   "hook",
-		Short: "Manage chunk hook execution",
+		Short: "Manage chonk hook execution",
 	}
 	cmd.PersistentFlags().StringVar(&projectDir, "project", "", "Override project directory")
 	cmd.AddCommand(newHookDisableCmd(&projectDir))
@@ -48,18 +48,18 @@ func resolveHookRoot(override string) string {
 func newHookDisableCmd(projectDir *string) *cobra.Command {
 	return &cobra.Command{
 		Use:          "disable",
-		Short:        "Disable chunk validate hooks",
+		Short:        "Disable chonk validate hooks",
 		SilenceUsage: true,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			p := filepath.Join(resolveHookRoot(*projectDir), ".chunk", "hooks-disabled")
+			p := filepath.Join(resolveHookRoot(*projectDir), ".chonk", "hooks-disabled")
 			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-				return fmt.Errorf("create .chunk directory: %w", err)
+				return fmt.Errorf("create .chonk directory: %w", err)
 			}
 			if err := os.WriteFile(p, []byte{}, 0o644); err != nil {
 				return fmt.Errorf("create hooks-disabled sentinel: %w", err)
 			}
 			streams := iostream.FromCmd(cmd)
-			streams.ErrPrintln("Hooks disabled. Run 'chunk hook enable' to re-enable.")
+			streams.ErrPrintln("Hooks disabled. Run 'chonk hook enable' to re-enable.")
 			return nil
 		},
 	}
@@ -68,10 +68,10 @@ func newHookDisableCmd(projectDir *string) *cobra.Command {
 func newHookEnableCmd(projectDir *string) *cobra.Command {
 	return &cobra.Command{
 		Use:          "enable",
-		Short:        "Re-enable chunk validate hooks",
+		Short:        "Re-enable chonk validate hooks",
 		SilenceUsage: true,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			p := filepath.Join(resolveHookRoot(*projectDir), ".chunk", "hooks-disabled")
+			p := filepath.Join(resolveHookRoot(*projectDir), ".chonk", "hooks-disabled")
 			if err := os.Remove(p); err != nil && !errors.Is(err, os.ErrNotExist) {
 				return fmt.Errorf("remove hooks-disabled sentinel: %w", err)
 			}
@@ -90,7 +90,7 @@ func newHookStatusCmd(projectDir *string) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			streams := iostream.FromCmd(cmd)
 			root := resolveHookRoot(*projectDir)
-			envDisabled := os.Getenv(config.EnvChunkHooksDisabled) != ""
+			envDisabled := os.Getenv(config.EnvchonkHooksDisabled) != ""
 			if validate.HooksDisabled(root, envDisabled) {
 				streams.Println("disabled")
 			} else {

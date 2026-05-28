@@ -13,11 +13,11 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/sidecar"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/sidecar"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
 )
 
 func TestShellEscape(t *testing.T) {
@@ -47,12 +47,12 @@ func TestShellEscape(t *testing.T) {
 
 func writeConfig(t *testing.T, dir string, commands []config.Command) string {
 	t.Helper()
-	chunkDir := filepath.Join(dir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
+	chonkDir := filepath.Join(dir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
 	cfg := config.ProjectConfig{Commands: commands}
 	data, err := json.Marshal(cfg)
 	assert.NilError(t, err)
-	path := filepath.Join(chunkDir, "config.json")
+	path := filepath.Join(chonkDir, "config.json")
 	assert.NilError(t, os.WriteFile(path, data, 0o644))
 	return path
 }
@@ -104,9 +104,9 @@ func TestLoadProjectConfig(t *testing.T) {
 
 	t.Run("invalid json", func(t *testing.T) {
 		dir := t.TempDir()
-		chunkDir := filepath.Join(dir, ".chunk")
-		assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
-		assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte("{bad"), 0o644))
+		chonkDir := filepath.Join(dir, ".chonk")
+		assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
+		assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte("{bad"), 0o644))
 
 		_, err := config.LoadProjectConfig(dir)
 		assert.ErrorContains(t, err, "parse config.json")
@@ -229,11 +229,11 @@ func TestRunAll(t *testing.T) {
 
 func TestCommandFileExtRoundTrip(t *testing.T) {
 	dir := t.TempDir()
-	chunkDir := filepath.Join(dir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
+	chonkDir := filepath.Join(dir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
 
 	raw := `{"commands":[{"name":"lint","run":"eslint .","fileExt":".ts","timeout":60}]}`
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte(raw), 0o644))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte(raw), 0o644))
 
 	cfg, err := config.LoadProjectConfig(dir)
 	assert.NilError(t, err)
@@ -258,7 +258,7 @@ func TestCommandFileExtOmitted(t *testing.T) {
 	}}
 	assert.NilError(t, config.SaveProjectConfig(dir, cfg))
 
-	data, err := os.ReadFile(filepath.Join(dir, ".chunk", "config.json"))
+	data, err := os.ReadFile(filepath.Join(dir, ".chonk", "config.json"))
 	assert.NilError(t, err)
 	// fileExt and timeout should not appear when empty/zero
 	assert.Assert(t, !strings.Contains(string(data), "fileExt"), "expected fileExt to be omitted, got: %s", data)

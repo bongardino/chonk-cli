@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
 )
 
 func TestCallJSONRoundTrip(t *testing.T) {

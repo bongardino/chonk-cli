@@ -1,5 +1,5 @@
 {
-  description = "Chunk CLI by CircleCI";
+  description = "chonk CLI by CircleCI";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -13,23 +13,23 @@
       in
       {
         packages = {
-          default = self.packages.${system}.chunk;
+          default = self.packages.${system}.chonk;
 
-          chunk = pkgs.callPackage ./pkgs/chunk { };
+          chonk = pkgs.callPackage ./pkgs/chonk { };
         };
 
         apps = {
-          default = self.apps.${system}.chunk;
+          default = self.apps.${system}.chonk;
 
-          chunk = {
+          chonk = {
             type = "app";
-            program = "${self.packages.${system}.chunk}/bin/chunk";
+            program = "${self.packages.${system}.chonk}/bin/chonk";
           };
         };
 
         # Development shell
         devShells.default = pkgs.mkShell {
-          buildInputs = [ self.packages.${system}.chunk ];
+          buildInputs = [ self.packages.${system}.chonk ];
         };
       }
     );

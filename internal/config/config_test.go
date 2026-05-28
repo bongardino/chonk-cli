@@ -24,7 +24,7 @@ func TestProjectDataDir_RootedUnderXDG(t *testing.T) {
 	t.Setenv(EnvXDGDataHome, xdgHome)
 	d, err := ProjectDataDir("/home/user/myproject")
 	assert.NilError(t, err)
-	assert.Assert(t, strings.HasPrefix(d, filepath.Join(xdgHome, "chunk")), "expected path under XDG data dir, got %s", d)
+	assert.Assert(t, strings.HasPrefix(d, filepath.Join(xdgHome, "chonk")), "expected path under XDG data dir, got %s", d)
 }
 
 func TestProjectDataDir_Deterministic(t *testing.T) {
@@ -52,7 +52,7 @@ func TestDir_XDGSet(t *testing.T) {
 	t.Setenv(EnvXDGConfigHome, "/tmp/custom-xdg")
 	d, err := Dir()
 	assert.NilError(t, err)
-	assert.Equal(t, d, "/tmp/custom-xdg/chunk")
+	assert.Equal(t, d, "/tmp/custom-xdg/chonk")
 }
 
 func TestDir_XDGUnset(t *testing.T) {
@@ -60,14 +60,14 @@ func TestDir_XDGUnset(t *testing.T) {
 	home, _ := os.UserHomeDir()
 	d, err := Dir()
 	assert.NilError(t, err)
-	assert.Equal(t, d, filepath.Join(home, ".config", "chunk"))
+	assert.Equal(t, d, filepath.Join(home, ".config", "chonk"))
 }
 
 func TestPath(t *testing.T) {
 	t.Setenv(EnvXDGConfigHome, "/tmp/xdg")
 	p, err := Path()
 	assert.NilError(t, err)
-	assert.Equal(t, p, "/tmp/xdg/chunk/config.json")
+	assert.Equal(t, p, "/tmp/xdg/chonk/config.json")
 }
 
 // --- Load ---
@@ -83,11 +83,11 @@ func TestLoad_NoFile(t *testing.T) {
 
 func TestLoad_ValidFile(t *testing.T) {
 	dir := setupTempConfig(t)
-	chunkDir := filepath.Join(dir, "chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o700))
+	chonkDir := filepath.Join(dir, "chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o700))
 
 	data := `{"anthropicAPIKey":"sk-test-1234","model":"claude-test"}`
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte(data), 0o600))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte(data), 0o600))
 
 	cfg, err := Load()
 	assert.NilError(t, err)
@@ -97,11 +97,11 @@ func TestLoad_ValidFile(t *testing.T) {
 
 func TestLoad_MigratesLegacyAPIKey(t *testing.T) {
 	dir := setupTempConfig(t)
-	chunkDir := filepath.Join(dir, "chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o700))
+	chonkDir := filepath.Join(dir, "chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o700))
 
 	data := `{"apiKey":"sk-legacy-1234","model":"claude-test"}`
-	p := filepath.Join(chunkDir, "config.json")
+	p := filepath.Join(chonkDir, "config.json")
 	assert.NilError(t, os.WriteFile(p, []byte(data), 0o600))
 
 	cfg, err := Load()
@@ -123,11 +123,11 @@ func TestLoad_MigratesLegacyAPIKey(t *testing.T) {
 
 func TestLoad_NewKeyTakesPrecedenceOverLegacy(t *testing.T) {
 	dir := setupTempConfig(t)
-	chunkDir := filepath.Join(dir, "chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o700))
+	chonkDir := filepath.Join(dir, "chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o700))
 
 	data := `{"apiKey":"sk-old","anthropicAPIKey":"sk-new"}`
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte(data), 0o600))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte(data), 0o600))
 
 	cfg, err := Load()
 	assert.NilError(t, err)
@@ -137,9 +137,9 @@ func TestLoad_NewKeyTakesPrecedenceOverLegacy(t *testing.T) {
 
 func TestLoad_InvalidJSON(t *testing.T) {
 	dir := setupTempConfig(t)
-	chunkDir := filepath.Join(dir, "chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o700))
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte("{bad"), 0o600))
+	chonkDir := filepath.Join(dir, "chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o700))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte("{bad"), 0o600))
 
 	_, err := Load()
 	assert.Assert(t, err != nil, "expected JSON parse error")
@@ -150,9 +150,9 @@ func TestLoad_Unreadable(t *testing.T) {
 		t.Skip("skipping: root bypasses file permission checks")
 	}
 	dir := setupTempConfig(t)
-	chunkDir := filepath.Join(dir, "chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o700))
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte("{}"), 0o000))
+	chonkDir := filepath.Join(dir, "chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o700))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte("{}"), 0o000))
 
 	_, err := Load()
 	assert.Assert(t, err != nil, "expected permission error")
@@ -167,7 +167,7 @@ func TestSave_CreatesDir(t *testing.T) {
 	assert.NilError(t, err)
 
 	// Verify directory was created with correct permissions
-	info, err := os.Stat(filepath.Join(dir, "chunk"))
+	info, err := os.Stat(filepath.Join(dir, "chonk"))
 	assert.NilError(t, err)
 	assert.Equal(t, info.Mode().Perm(), os.FileMode(0o700))
 

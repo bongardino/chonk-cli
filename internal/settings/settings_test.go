@@ -6,7 +6,7 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
 )
 
 func TestBuildHookTimeoutDefaultsToSixty(t *testing.T) {

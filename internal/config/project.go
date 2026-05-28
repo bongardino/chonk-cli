@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/envspec"
+	"github.com/CircleCI-Public/chonk-cli/internal/envspec"
 )
 
 // Command roles determine hook placement in settings.json.
@@ -50,7 +50,7 @@ type ValidationConfig struct {
 	SidecarImage string `json:"sidecarImage,omitempty"`
 }
 
-// ProjectConfig is the per-repo configuration stored in .chunk/config.json.
+// ProjectConfig is the per-repo configuration stored in .chonk/config.json.
 type ProjectConfig struct {
 	Commands            []Command             `json:"commands,omitempty"`
 	Triggers            map[string][]string   `json:"triggers,omitempty"`
@@ -62,9 +62,9 @@ type ProjectConfig struct {
 	Environment         *envspec.Environment  `json:"environment,omitempty"`
 }
 
-// LoadProjectConfig reads .chunk/config.json from workDir.
+// LoadProjectConfig reads .chonk/config.json from workDir.
 func LoadProjectConfig(workDir string) (*ProjectConfig, error) {
-	path := filepath.Join(workDir, ".chunk", "config.json")
+	path := filepath.Join(workDir, ".chonk", "config.json")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("could not read config.json: %w", err)
@@ -104,9 +104,9 @@ func (c *ProjectConfig) FindCommand(name string) *Command {
 	return nil
 }
 
-// SaveProjectConfig writes the config back to .chunk/config.json.
+// SaveProjectConfig writes the config back to .chonk/config.json.
 func SaveProjectConfig(workDir string, cfg *ProjectConfig) error {
-	dir := filepath.Join(workDir, ".chunk")
+	dir := filepath.Join(workDir, ".chonk")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
@@ -117,7 +117,7 @@ func SaveProjectConfig(workDir string, cfg *ProjectConfig) error {
 	return os.WriteFile(filepath.Join(dir, "config.json"), append(data, '\n'), 0o644)
 }
 
-// SaveCommand upserts a command in .chunk/config.json.
+// SaveCommand upserts a command in .chonk/config.json.
 func SaveCommand(workDir, name, command string) error {
 	cfg, err := LoadProjectConfig(workDir)
 	if err != nil {

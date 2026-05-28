@@ -12,9 +12,9 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
 )
 
 func fakeConfirmYes(_ string, _ bool) (bool, error) { return true, nil }
@@ -86,7 +86,7 @@ func TestWriteSettingsExistingMergeApplied(t *testing.T) {
 		allowStrs[i] = v.(string)
 	}
 	assert.Assert(t, slices.Contains(allowStrs, "Read"))
-	assert.Assert(t, slices.Contains(allowStrs, "Bash(chunk:*)"))
+	assert.Assert(t, slices.Contains(allowStrs, "Bash(chonk:*)"))
 
 	// Hooks added.
 	assert.Assert(t, merged["hooks"] != nil)
@@ -190,7 +190,7 @@ func TestCompletionInstalledFalseWhenNoRCFile(t *testing.T) {
 func TestCompletionInstalledTrueWhenTagPresent(t *testing.T) {
 	home := setupShellEnv(t)
 	rcFile := filepath.Join(home, ".zshrc")
-	assert.NilError(t, os.WriteFile(rcFile, []byte(completionTag+"\nsource <(chunk completion zsh)\n"), 0o644))
+	assert.NilError(t, os.WriteFile(rcFile, []byte(completionTag+"\nsource <(chonk completion zsh)\n"), 0o644))
 
 	installed, err := completionInstalled()
 	assert.NilError(t, err)
@@ -216,14 +216,14 @@ func TestInstallCompletionWritesRCFile(t *testing.T) {
 	data, err := os.ReadFile(rcFile)
 	assert.NilError(t, err)
 	assert.Assert(t, strings.Contains(string(data), completionTag))
-	assert.Assert(t, strings.Contains(string(data), "source <(chunk completion zsh)"))
+	assert.Assert(t, strings.Contains(string(data), "source <(chonk completion zsh)"))
 	assert.Assert(t, bytes.Contains(errOut.Bytes(), []byte(ui.Success("Completion installed."))))
 }
 
 func TestInstallCompletionSkipsWhenAlreadyInstalled(t *testing.T) {
 	home := setupShellEnv(t)
 	rcFile := filepath.Join(home, ".zshrc")
-	existing := completionTag + "\nsource <(chunk completion zsh)\n"
+	existing := completionTag + "\nsource <(chonk completion zsh)\n"
 	assert.NilError(t, os.WriteFile(rcFile, []byte(existing), 0o644))
 
 	streams, _, errOut := testStreams()
@@ -300,6 +300,6 @@ func TestInstallCompletionBashWritesRCFile(t *testing.T) {
 	data, err := os.ReadFile(rcFile)
 	assert.NilError(t, err)
 	assert.Assert(t, strings.Contains(string(data), completionTag))
-	assert.Assert(t, strings.Contains(string(data), "source <(chunk completion bash)"))
+	assert.Assert(t, strings.Contains(string(data), "source <(chonk completion bash)"))
 	assert.Assert(t, bytes.Contains(errOut.Bytes(), []byte(ui.Success("Completion installed."))))
 }

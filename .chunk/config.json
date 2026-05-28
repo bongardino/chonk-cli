@@ -36,7 +36,7 @@
   ],
   "vcs": {
     "org": "CircleCI-Public",
-    "repo": "chunk-cli"
+    "repo": "chonk-cli"
   },
   "validation": {
     "sidecarImage": "ac042eab-a45f-452e-a4f5-1d56e1b026bd"

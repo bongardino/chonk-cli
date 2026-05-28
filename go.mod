@@ -1,4 +1,4 @@
-module github.com/CircleCI-Public/chunk-cli
+module github.com/CircleCI-Public/chonk-cli
 
 go 1.26
 

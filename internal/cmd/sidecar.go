@@ -13,13 +13,13 @@ import (
 	petname "github.com/dustinkirkland/golang-petname"
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/envbuilder"
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/sidecar"
-	"github.com/CircleCI-Public/chunk-cli/internal/tui"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/envbuilder"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/sidecar"
+	"github.com/CircleCI-Public/chonk-cli/internal/tui"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
 )
 
 func randomSidecarName() string {
@@ -65,7 +65,7 @@ func resolveSidecarID(ctx context.Context, sidecarID *string) error {
 	if active == nil {
 		return &userError{
 			msg:        "No active sidecar is set.",
-			suggestion: "Pass --sidecar-id, or run 'chunk sidecar use <id>' or 'chunk sidecar create'.",
+			suggestion: "Pass --sidecar-id, or run 'chonk sidecar use <id>' or 'chonk sidecar create'.",
 			errMsg:     "no active sidecar and --sidecar-id not provided",
 		}
 	}
@@ -518,11 +518,11 @@ func newSidecarEnvCmd() *cobra.Command {
 		Use:   "env",
 		Short: "Detect tech stack and print environment spec as JSON",
 		Long: `Analyse the repository at --dir, detect its tech stack, and print
-a JSON environment spec to stdout. Pipe this into 'chunk sidecar build' to
+a JSON environment spec to stdout. Pipe this into 'chonk sidecar build' to
 generate a Dockerfile and build a test image.
 
-By default the detected environment is saved to .chunk/config.json so that
-'chunk sidecar setup' can reuse it without re-detecting. Pass --no-save to
+By default the detected environment is saved to .chonk/config.json so that
+'chonk sidecar setup' can reuse it without re-detecting. Pass --no-save to
 print only without writing.`,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			io := iostream.FromCmd(cmd)
@@ -565,7 +565,7 @@ print only without writing.`,
 	}
 
 	cmd.Flags().StringVar(&dir, "dir", ".", "Directory to detect environment in")
-	cmd.Flags().BoolVar(&noSave, "no-save", false, "Print only without saving to .chunk/config.json")
+	cmd.Flags().BoolVar(&noSave, "no-save", false, "Print only without saving to .chonk/config.json")
 
 	return cmd
 }
@@ -576,11 +576,11 @@ func newSidecarBuildCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "build",
 		Short: "Generate a Dockerfile from an environment spec and build a test image",
-		Long: `Read a JSON environment spec from stdin (produced by 'chunk sidecar env'),
+		Long: `Read a JSON environment spec from stdin (produced by 'chonk sidecar env'),
 write Dockerfile.test to --dir, and build a Docker test image from it.
 
 Example:
-  chunk sidecar env --dir . | chunk sidecar build --dir .`,
+  chonk sidecar env --dir . | chonk sidecar build --dir .`,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if tag != "" && !validDockerTag.MatchString(tag) {
 				return &userError{
@@ -599,7 +599,7 @@ Example:
 				if fi, err := f.Stat(); err == nil && fi.Mode()&os.ModeCharDevice != 0 {
 					return &userError{
 						msg:        "No input on stdin.",
-						suggestion: "Pipe a JSON env spec, for example: chunk sidecar env | chunk sidecar build",
+						suggestion: "Pipe a JSON env spec, for example: chonk sidecar env | chonk sidecar build",
 						errMsg:     "no input on stdin",
 					}
 				}
@@ -613,7 +613,7 @@ Example:
 			if err := json.Unmarshal(raw, &env); err != nil {
 				return &userError{
 					msg:        "Invalid environment spec.",
-					suggestion: "Pipe the output of 'chunk sidecar env' into this command.",
+					suggestion: "Pipe the output of 'chonk sidecar env' into this command.",
 					err:        err,
 				}
 			}
@@ -679,7 +679,7 @@ func newSidecarSnapshotCreateCmd() *cobra.Command {
 Once the snapshot is captured, the source sidecar is deleted to avoid
 leaking the build instance. If the deleted sidecar was the active one,
 the local active-sidecar state is cleared. Launch a new sidecar from the
-snapshot with 'chunk sidecar create --image <snapshot-id>'.`,
+snapshot with 'chonk sidecar create --image <snapshot-id>'.`,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			io := iostream.FromCmd(cmd)
 			if len(name) > 255 {
@@ -822,16 +822,16 @@ func newSidecarSetupCmd() *cobra.Command {
 		Long: `Detect the tech stack in --dir, sync files, run the setup commands
 in a sidecar, and create a snapshot of the prepared environment.
 
-The detected environment is saved to .chunk/config.json on first run.
+The detected environment is saved to .chonk/config.json on first run.
 Subsequent runs reuse the saved environment and skip detection unless
 --force is passed.
 
 If no active sidecar is set, pass --org-id and --name to create one first.
 
 Example:
-  chunk sidecar setup --dir .
-  chunk sidecar setup --dir . --name my-sidecar --org-id <org-id>
-  chunk sidecar setup --dir . --force`,
+  chonk sidecar setup --dir .
+  chonk sidecar setup --dir . --name my-sidecar --org-id <org-id>
+  chonk sidecar setup --dir . --force`,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			streams := iostream.FromCmd(cmd)
 			status := newStatusFunc(streams)
@@ -853,7 +853,7 @@ Example:
 			// Step 1: Detect environment (skip when cached and --force not set).
 			var env *envbuilder.Environment
 			if cfg.Environment != nil && !force {
-				streams.ErrPrintln("Using environment from .chunk/config.json")
+				streams.ErrPrintln("Using environment from .chonk/config.json")
 				env = cfg.Environment
 			} else {
 				status(iostream.LevelStep, fmt.Sprintf("Detecting environment in %s...", dir))
@@ -915,8 +915,8 @@ Example:
 			}
 
 			streams.ErrPrintf("\nSetup complete. Verify the sidecar is working correctly, then snapshot it:\n")
-			streams.ErrPrintf("  chunk sidecar snapshot create --name <snapshot-name>\n")
-			streams.ErrPrintf("  chunk sidecar snapshot list              # list snapshot IDs for your org\n\n")
+			streams.ErrPrintf("  chonk sidecar snapshot create --name <snapshot-name>\n")
+			streams.ErrPrintf("  chonk sidecar snapshot list              # list snapshot IDs for your org\n\n")
 
 			return nil
 		},
@@ -928,7 +928,7 @@ Example:
 	cmd.Flags().StringVar(&name, "name", "", "Sidecar name (used when creating a new sidecar)")
 	cmd.Flags().StringVar(&identityFile, "identity-file", "", "SSH identity file")
 	cmd.Flags().BoolVar(&skipSync, "skip-sync", false, "Skip syncing files to the sidecar")
-	cmd.Flags().BoolVar(&force, "force", false, "Re-detect environment even if cached in .chunk/config.json")
+	cmd.Flags().BoolVar(&force, "force", false, "Re-detect environment even if cached in .chonk/config.json")
 	cmd.Flags().StringArrayVarP(&envVarsFlag, "env", "e", nil, "KEY=VALUE pairs to set in remote sidecar session (repeatable)")
 	cmd.Flags().StringVar(&envFile, "env-file", defaultEnvFile, "Env file to load (default: .env.local; pass a path to override)")
 

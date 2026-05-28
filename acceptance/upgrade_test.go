@@ -14,18 +14,18 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/binary"
-	testenv "github.com/CircleCI-Public/chunk-cli/internal/testing/env"
-	"github.com/CircleCI-Public/chunk-cli/internal/upgrade"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/binary"
+	testenv "github.com/CircleCI-Public/chonk-cli/internal/testing/env"
+	"github.com/CircleCI-Public/chonk-cli/internal/upgrade"
 )
 
 func makeFakeArchive(t *testing.T) []byte {
 	t.Helper()
-	content := []byte("#!/bin/sh\necho chunk updated\n")
+	content := []byte("#!/bin/sh\necho chonk updated\n")
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
-	hdr := &tar.Header{Name: "chunk", Mode: 0o755, Size: int64(len(content))}
+	hdr := &tar.Header{Name: "chonk", Mode: 0o755, Size: int64(len(content))}
 	if err := tw.WriteHeader(hdr); err != nil {
 		t.Fatal(err)
 	}
@@ -72,14 +72,14 @@ func TestUpgradeHappyPath(t *testing.T) {
 	srv := newUpgradeFakeServer(t, archive)
 
 	// Redirect the binary replacement to a temp file so we don't overwrite the test binary.
-	installPath := filepath.Join(t.TempDir(), "chunk")
+	installPath := filepath.Join(t.TempDir(), "chonk")
 	if err := os.WriteFile(installPath, []byte("placeholder"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	env := testenv.NewTestEnv(t)
 	env.GithubURL = srv.URL
-	env.Extra["CHUNK_INSTALL_PATH"] = installPath
+	env.Extra["chonk_INSTALL_PATH"] = installPath
 
 	result := binary.RunCLI(t, []string{"upgrade"}, env, env.HomeDir)
 
@@ -98,7 +98,7 @@ func TestUpgradeHappyPath(t *testing.T) {
 
 func TestUpgradeBrewManaged(t *testing.T) {
 	env := testenv.NewTestEnv(t)
-	env.Extra["CHUNK_INSTALL_PATH"] = "/opt/homebrew/bin/chunk"
+	env.Extra["chonk_INSTALL_PATH"] = "/opt/homebrew/bin/chonk"
 
 	result := binary.RunCLI(t, []string{"upgrade"}, env, env.HomeDir)
 

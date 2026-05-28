@@ -9,13 +9,13 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/gitutil"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/task"
-	"github.com/CircleCI-Public/chunk-cli/internal/tui"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/gitutil"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/task"
+	"github.com/CircleCI-Public/chonk-cli/internal/tui"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
 )
 
 func newTaskCmd() *cobra.Command {
@@ -106,7 +106,7 @@ func newTaskConfigCmd() *cobra.Command {
 	var force bool
 	cmd := &cobra.Command{
 		Use:   "config",
-		Short: "Set up .chunk/run.json for this repository",
+		Short: "Set up .chonk/run.json for this repository",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			io := iostream.FromCmd(cmd)
 			ctx := cmd.Context()
@@ -142,7 +142,7 @@ func newTaskConfigCmd() *cobra.Command {
 			}
 
 			io.Println("")
-			io.Println(ui.Bold("Chunk Run Setup"))
+			io.Println(ui.Bold("chonk Run Setup"))
 			io.Println("")
 
 			insecureStorage := insecureStorageFlag(cmd)
@@ -184,9 +184,9 @@ func newTaskConfigCmd() *cobra.Command {
 			}
 
 			io.Println("")
-			io.Println(ui.Success("Configuration saved to .chunk/run.json"))
+			io.Println(ui.Success("Configuration saved to .chonk/run.json"))
 			io.Println("")
-			io.Println(ui.Dim("Run a task with: chunk task run --definition <name> --prompt <text>"))
+			io.Println(ui.Dim("Run a task with: chonk task run --definition <name> --prompt <text>"))
 			return nil
 		},
 	}

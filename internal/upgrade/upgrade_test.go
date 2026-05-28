@@ -15,7 +15,7 @@ import (
 	"testing"
 )
 
-// makeTarGz returns a .tar.gz containing a single file named "chunk" with the given content.
+// makeTarGz returns a .tar.gz containing a single file named "chonk" with the given content.
 func makeTarGz(t *testing.T, content []byte) []byte {
 	t.Helper()
 	var buf bytes.Buffer
@@ -23,7 +23,7 @@ func makeTarGz(t *testing.T, content []byte) []byte {
 	tw := tar.NewWriter(gz)
 
 	hdr := &tar.Header{
-		Name: "chunk",
+		Name: "chonk",
 		Mode: 0o755,
 		Size: int64(len(content)),
 	}
@@ -48,7 +48,7 @@ func fakeServer(t *testing.T, apiStatus int, assetContent []byte) (*httptest.Ser
 	t.Helper()
 
 	installDir := t.TempDir()
-	installPath := filepath.Join(installDir, "chunk")
+	installPath := filepath.Join(installDir, "chonk")
 
 	var srv *httptest.Server
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -88,7 +88,7 @@ func fakeServer(t *testing.T, apiStatus int, assetContent []byte) (*httptest.Ser
 }
 
 func TestRun(t *testing.T) {
-	fakeBinary := []byte("#!/bin/sh\necho chunk v9.9.9\n")
+	fakeBinary := []byte("#!/bin/sh\necho chonk v9.9.9\n")
 	archiveData := makeTarGz(t, fakeBinary)
 
 	tests := []struct {
@@ -152,11 +152,11 @@ func TestIsBrewManaged(t *testing.T) {
 		path string
 		want bool
 	}{
-		{"/opt/homebrew/bin/chunk", true},
+		{"/opt/homebrew/bin/chonk", true},
 		{"/opt/homebrew/bin/something-else", true},
-		{"/usr/local/bin/chunk", false},
-		{"/home/user/.local/bin/chunk", false},
-		{"/tmp/chunk", false},
+		{"/usr/local/bin/chonk", false},
+		{"/home/user/.local/bin/chonk", false},
+		{"/tmp/chonk", false},
 	}
 	for _, tt := range tests {
 		got := isBrewManaged(tt.path)
@@ -168,8 +168,8 @@ func TestIsBrewManaged(t *testing.T) {
 
 func TestPlatformAssetName(t *testing.T) {
 	name := PlatformAssetName()
-	if !strings.HasPrefix(name, "chunk-cli_") {
-		t.Errorf("expected name to start with chunk-cli_, got %q", name)
+	if !strings.HasPrefix(name, "chonk-cli_") {
+		t.Errorf("expected name to start with chonk-cli_, got %q", name)
 	}
 	if !strings.HasSuffix(name, ".tar.gz") {
 		t.Errorf("expected name to end with .tar.gz, got %q", name)

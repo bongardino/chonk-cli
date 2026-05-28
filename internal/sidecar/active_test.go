@@ -11,8 +11,8 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/session"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/session"
 )
 
 func hashFor(sessionID, branch string) string {
@@ -29,9 +29,9 @@ func TestSaveActiveWritesToXDGDataPath(t *testing.T) {
 
 	assert.NilError(t, SaveActive(context.Background(), ActiveSidecar{SidecarID: "sb-1"}))
 
-	// Must not appear inside the project's .chunk directory.
-	_, err := os.Stat(filepath.Join(dir, ".chunk", "sidecar.json"))
-	assert.Assert(t, os.IsNotExist(err), "sidecar.json must not be written inside .chunk/")
+	// Must not appear inside the project's .chonk directory.
+	_, err := os.Stat(filepath.Join(dir, ".chonk", "sidecar.json"))
+	assert.Assert(t, os.IsNotExist(err), "sidecar.json must not be written inside .chonk/")
 
 	// Must appear at the deterministic XDG data path.
 	expected, err := config.ProjectDataDir(dir)

@@ -1,11 +1,11 @@
-# GoReleaser configuration for chunk
+# GoReleaser configuration for chonk
 # Documentation: https://goreleaser.com
 
 version: 2
 
 builds:
-  - id: chunk
-    binary: chunk
+  - id: chonk
+    binary: chonk
     main: .
 
     env:
@@ -59,39 +59,39 @@ changelog:
 
 # Homebrew formula
 brews:
-  - name: chunk
+  - name: chonk
     repository:
       owner: CircleCI-Public
       name: homebrew-circleci
     directory: Formula
-    homepage: https://github.com/CircleCI-Public/chunk-cli
-    description: "Chunk CLI by CircleCI"
+    homepage: https://github.com/CircleCI-Public/chonk-cli
+    description: "chonk CLI by CircleCI"
     license: "MIT"
     test: |
-      system "#{bin}/chunk"
+      system "#{bin}/chonk"
     install: |
-      bin.install "chunk"
+      bin.install "chonk"
 
 # Nix package (for NUR - Nix User Repository)
 nix:
-  - name: chunk
+  - name: chonk
     repository:
       owner: CircleCI-Public
       name: nur-packages
     # Generate locally, push manually in CircleCI
     skip_upload: true
-    homepage: https://github.com/CircleCI-Public/chunk-cli
-    description: "Chunk CLI by CircleCI"
+    homepage: https://github.com/CircleCI-Public/chonk-cli
+    description: "chonk CLI by CircleCI"
     license: "mit"
-    path: pkgs/chunk/default.nix
+    path: pkgs/chonk/default.nix
     install: |
       mkdir -p $out/bin
-      cp chunk $out/bin/
+      cp chonk $out/bin/
 
 # Metadata for the release
 release:
   github:
     owner: CircleCI-Public
-    name: chunk-cli
+    name: chonk-cli
   draft: false
   prerelease: auto

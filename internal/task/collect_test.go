@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
 )
 
 // fakePrompts returns a Prompts struct that replays canned responses.
@@ -113,8 +113,8 @@ func TestCollectRunConfig_SelectFromList(t *testing.T) {
 	if dev.DefaultBranch != "main" {
 		t.Fatalf("DefaultBranch = %q, want %q", dev.DefaultBranch, "main")
 	}
-	if dev.ChunkEnvironmentID != nil {
-		t.Fatalf("ChunkEnvironmentID = %v, want nil", dev.ChunkEnvironmentID)
+	if dev.chonkEnvironmentID != nil {
+		t.Fatalf("chonkEnvironmentID = %v, want nil", dev.chonkEnvironmentID)
 	}
 }
 
@@ -172,8 +172,8 @@ func TestCollectRunConfig_ManualEntry(t *testing.T) {
 	if prod.DefaultBranch != "release" {
 		t.Fatalf("DefaultBranch = %q, want %q", prod.DefaultBranch, "release")
 	}
-	if prod.ChunkEnvironmentID == nil || *prod.ChunkEnvironmentID != "770e8400-e29b-41d4-a716-446655440000" {
-		t.Fatalf("ChunkEnvironmentID = %v", prod.ChunkEnvironmentID)
+	if prod.chonkEnvironmentID == nil || *prod.chonkEnvironmentID != "770e8400-e29b-41d4-a716-446655440000" {
+		t.Fatalf("chonkEnvironmentID = %v", prod.chonkEnvironmentID)
 	}
 }
 
@@ -261,8 +261,8 @@ func TestCollectRunConfig_InvalidUUIDRetries(t *testing.T) {
 	if dev.DefinitionID != "550e8400-e29b-41d4-a716-446655440000" {
 		t.Fatalf("DefinitionID = %q", dev.DefinitionID)
 	}
-	if dev.ChunkEnvironmentID == nil || *dev.ChunkEnvironmentID != "660e8400-e29b-41d4-a716-446655440000" {
-		t.Fatalf("ChunkEnvironmentID = %v", dev.ChunkEnvironmentID)
+	if dev.chonkEnvironmentID == nil || *dev.chonkEnvironmentID != "660e8400-e29b-41d4-a716-446655440000" {
+		t.Fatalf("chonkEnvironmentID = %v", dev.chonkEnvironmentID)
 	}
 }
 

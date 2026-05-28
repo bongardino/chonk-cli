@@ -3,8 +3,8 @@ package gitremote_test
 import (
 	"testing"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/gitremote"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/gitrepo"
+	"github.com/CircleCI-Public/chonk-cli/internal/gitremote"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/gitrepo"
 )
 
 func TestParseRemoteURL(t *testing.T) {
@@ -17,21 +17,21 @@ func TestParseRemoteURL(t *testing.T) {
 	}{
 		{
 			name:     "ssh",
-			url:      "git@github.com:CircleCI-Public/chunk-cli.git",
+			url:      "git@github.com:CircleCI-Public/chonk-cli.git",
 			wantOrg:  "CircleCI-Public",
-			wantRepo: "chunk-cli",
+			wantRepo: "chonk-cli",
 		},
 		{
 			name:     "https",
-			url:      "https://github.com/CircleCI-Public/chunk-cli.git",
+			url:      "https://github.com/CircleCI-Public/chonk-cli.git",
 			wantOrg:  "CircleCI-Public",
-			wantRepo: "chunk-cli",
+			wantRepo: "chonk-cli",
 		},
 		{
 			name:     "https without .git",
-			url:      "https://github.com/CircleCI-Public/chunk-cli",
+			url:      "https://github.com/CircleCI-Public/chonk-cli",
 			wantOrg:  "CircleCI-Public",
-			wantRepo: "chunk-cli",
+			wantRepo: "chonk-cli",
 		},
 		{
 			name:     "ssh without .git",

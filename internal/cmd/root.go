@@ -8,7 +8,7 @@ func NewRootCmd(version string) *cobra.Command {
 	cobra.EnableTraverseRunHooks = true
 
 	rootCmd := &cobra.Command{
-		Use:           "chunk",
+		Use:           "chonk",
 		Short:         "Generate AI review context and trigger AI coding tasks",
 		Version:       version,
 		SilenceErrors: true,
@@ -20,11 +20,11 @@ func NewRootCmd(version string) *cobra.Command {
 
 	rootCmd.SetHelpTemplate(rootCmd.HelpTemplate() + `
 Getting started:
-  chunk init                    Initialize project configuration
-  chunk auth set <provider>     Store credentials (CircleCI token, Anthropic API key)
-  chunk build-prompt            Generate a review prompt from GitHub PR comments
-  chunk task config             Set up CircleCI task configuration
-  chunk task run --definition <name> --prompt "<task>"
+  chonk init                    Initialize project configuration
+  chonk auth set <provider>     Store credentials (CircleCI token, Anthropic API key)
+  chonk build-prompt            Generate a review prompt from GitHub PR comments
+  chonk task config             Set up CircleCI task configuration
+  chonk task run --definition <name> --prompt "<task>"
                                 Trigger an AI coding task
 
 Environment Variables:
@@ -41,9 +41,9 @@ Environment Variables:
   CI                              Disable interactive prompts (set by most CI systems)
 
 Configuration:
-  ~/.config/chunk/config.json     User credentials and settings ($XDG_CONFIG_HOME/chunk/config.json)
-  .chunk/config.json              Project settings (per repository)
-  .chunk/run.json                 Task run configuration (chunk task config)
+  ~/.config/chonk/config.json     User credentials and settings ($XDG_CONFIG_HOME/chonk/config.json)
+  .chonk/config.json              Project settings (per repository)
+  .chonk/run.json                 Task run configuration (chonk task config)
 `)
 
 	rootCmd.AddCommand(newInitCmd())

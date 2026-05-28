@@ -14,8 +14,8 @@ import (
 
 	"github.com/BurntSushi/toml"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/envspec"
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
+	"github.com/CircleCI-Public/chonk-cli/internal/envspec"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
 )
 
 const (

@@ -33,7 +33,7 @@ RUN curl -fsSL https://go.dev/dl/go1.26.1.linux-amd64.tar.gz \
 RUN curl -sSL https://taskfile.dev/install.sh | sh -s -- -d -b /usr/local/bin
 
 # git identity required by tests that run git commit
-RUN git config --global user.email "sandbox@chunk.ci" \
- && git config --global user.name "Chunk Sandbox"
+RUN git config --global user.email "sandbox@chonk.ci" \
+ && git config --global user.name "chonk Sandbox"
 
 WORKDIR /workspace

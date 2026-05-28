@@ -17,17 +17,17 @@ import (
 	"golang.org/x/crypto/ssh"
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/sidecar"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/binary"
-	testenv "github.com/CircleCI-Public/chunk-cli/internal/testing/env"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/gitrepo"
+	"github.com/CircleCI-Public/chonk-cli/internal/sidecar"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/binary"
+	testenv "github.com/CircleCI-Public/chonk-cli/internal/testing/env"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/gitrepo"
 )
 
 func writeProjectConfig(t *testing.T, workDir string, installCmd, testCmd string) {
 	t.Helper()
-	chunkDir := filepath.Join(workDir, ".chunk")
-	err := os.MkdirAll(chunkDir, 0o755)
+	chonkDir := filepath.Join(workDir, ".chonk")
+	err := os.MkdirAll(chonkDir, 0o755)
 	assert.NilError(t, err)
 
 	type command struct {
@@ -45,7 +45,7 @@ func writeProjectConfig(t *testing.T, workDir string, installCmd, testCmd string
 	config := map[string]interface{}{"commands": commands}
 	data, err := json.Marshal(config)
 	assert.NilError(t, err)
-	err = os.WriteFile(filepath.Join(chunkDir, "config.json"), data, 0o644)
+	err = os.WriteFile(filepath.Join(chonkDir, "config.json"), data, 0o644)
 	assert.NilError(t, err)
 }
 
@@ -147,7 +147,7 @@ func TestValidateRunDryRunTestOnly(t *testing.T) {
 
 func TestValidateRunDryRunNoConfig(t *testing.T) {
 	workDir := gitrepo.SetupGitRepo(t, "test-org", "test-repo")
-	// No .chunk/config.json
+	// No .chonk/config.json
 
 	env := testenv.NewTestEnv(t)
 
@@ -157,7 +157,7 @@ func TestValidateRunDryRunNoConfig(t *testing.T) {
 
 	assert.Assert(t, result.ExitCode != 0, "expected non-zero exit code")
 	combined := result.Stdout + result.Stderr
-	assert.Assert(t, strings.Contains(combined, "no validate commands") || strings.Contains(combined, "chunk init"),
+	assert.Assert(t, strings.Contains(combined, "no validate commands") || strings.Contains(combined, "chonk init"),
 		"expected no-commands-configured error, got: %s", combined)
 }
 
@@ -301,9 +301,9 @@ func TestValidateInlineCmdDryRun(t *testing.T) {
 
 func TestValidateInlineCmdSave(t *testing.T) {
 	workDir := gitrepo.SetupGitRepo(t, "test-org", "test-repo")
-	// Create .chunk dir so config can be saved
-	chunkDir := filepath.Join(workDir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
+	// Create .chonk dir so config can be saved
+	chonkDir := filepath.Join(workDir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
 
 	env := testenv.NewTestEnv(t)
 
@@ -314,7 +314,7 @@ func TestValidateInlineCmdSave(t *testing.T) {
 	assert.Equal(t, result.ExitCode, 0, "stderr: %s", result.Stderr)
 
 	// Verify command was saved to config
-	data, err := os.ReadFile(filepath.Join(chunkDir, "config.json"))
+	data, err := os.ReadFile(filepath.Join(chonkDir, "config.json"))
 	assert.NilError(t, err)
 	assert.Assert(t, strings.Contains(string(data), "lint"),
 		"expected 'lint' in saved config, got: %s", string(data))
@@ -371,7 +371,7 @@ func TestValidateRunRemoteUsesSSH(t *testing.T) {
 	// Write a temporary SSH keypair so OpenSession can register a key.
 	sshDir := filepath.Join(t.TempDir(), ".ssh")
 	assert.NilError(t, os.MkdirAll(sshDir, 0o700))
-	identityFile := filepath.Join(sshDir, "chunk_ai")
+	identityFile := filepath.Join(sshDir, "chonk_ai")
 	assert.NilError(t, generateTestSSHKey(t, identityFile))
 
 	env := testenv.NewTestEnv(t)
@@ -398,7 +398,7 @@ func TestValidateRunRemoteUsesSSH(t *testing.T) {
 }
 
 func TestValidateAutoCreatesSidecar(t *testing.T) {
-	// Verify that chunk validate (no --remote) auto-creates a sidecar using the
+	// Verify that chonk validate (no --remote) auto-creates a sidecar using the
 	// image stored in validation.sidecarImage when no active sidecar exists.
 	cci := fakes.NewFakeCircleCI()
 	cci.AddKeyURL = "127.0.0.1" // SSH will fail — no real server at port 2222
@@ -408,8 +408,8 @@ func TestValidateAutoCreatesSidecar(t *testing.T) {
 	workDir := gitrepo.SetupGitRepo(t, "test-org", "test-repo")
 
 	// Write a config with a remote command and a snapshot image reference.
-	chunkDir := filepath.Join(workDir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
+	chonkDir := filepath.Join(workDir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
 	cfg := map[string]interface{}{
 		"commands": []map[string]interface{}{
 			{"name": "test", "run": "echo test-output", "remote": true},
@@ -420,11 +420,11 @@ func TestValidateAutoCreatesSidecar(t *testing.T) {
 	}
 	data, err := json.Marshal(cfg)
 	assert.NilError(t, err)
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), data, 0o644))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), data, 0o644))
 
 	sshDir := filepath.Join(t.TempDir(), ".ssh")
 	assert.NilError(t, os.MkdirAll(sshDir, 0o700))
-	identityFile := filepath.Join(sshDir, "chunk_ai")
+	identityFile := filepath.Join(sshDir, "chonk_ai")
 	assert.NilError(t, generateTestSSHKey(t, identityFile))
 
 	env := testenv.NewTestEnv(t)
@@ -458,10 +458,10 @@ func TestValidateAutoCreatesSidecar(t *testing.T) {
 // writeRemoteProjectConfig writes a config with a single remote command.
 func writeRemoteProjectConfig(t *testing.T, workDir string) {
 	t.Helper()
-	chunkDir := filepath.Join(workDir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
+	chonkDir := filepath.Join(workDir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
 	cfg := `{"commands":[{"name":"test","run":"true","remote":true}]}`
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "config.json"), []byte(cfg), 0o644))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "config.json"), []byte(cfg), 0o644))
 }
 
 // writeSidecarState writes a session-keyed sidecar state file into the test
@@ -473,9 +473,9 @@ func writeSidecarState(t *testing.T, e *testenv.TestEnv, projectRoot, sessionID,
 	realRoot, err := filepath.EvalSymlinks(projectRoot)
 	assert.NilError(t, err)
 	// Compute the data dir directly from e.HomeDir so we don't touch the parent process env.
-	// This mirrors config.ProjectDataDir: <XDG_DATA_HOME>/chunk/<sha256(root)>
+	// This mirrors config.ProjectDataDir: <XDG_DATA_HOME>/chonk/<sha256(root)>
 	sum := sha256.Sum256([]byte(filepath.Clean(realRoot)))
-	dir := filepath.Join(e.HomeDir, ".local", "share", "chunk", fmt.Sprintf("%x", sum))
+	dir := filepath.Join(e.HomeDir, ".local", "share", "chonk", fmt.Sprintf("%x", sum))
 	assert.NilError(t, os.MkdirAll(dir, 0o755))
 	// Detect the branch so the file name matches what the subprocess will look for.
 	branch := gitCurrentBranch(t, projectRoot)

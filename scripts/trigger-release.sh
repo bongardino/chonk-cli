@@ -12,7 +12,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-PROJECT_SLUG="github/CircleCI-Public/chunk-cli"
+PROJECT_SLUG="github/CircleCI-Public/chonk-cli"
 BRANCH="main"
 DEFINITION_ID="7a093425-e5d7-4d4e-b178-d049d0c35f0d"
 

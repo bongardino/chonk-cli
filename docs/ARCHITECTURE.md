@@ -1,11 +1,11 @@
 # Architecture
 
-Module layout and dependency rules for the `chunk` Go CLI.
+Module layout and dependency rules for the `chonk` Go CLI.
 
 ## Directory Structure
 
 ```
-chunk-cli/
+chonk-cli/
 ├── main.go                    # Entry point: cobra bootstrap + usererr handling
 ├── skills/                    # Skill definitions (go:embed) and skill subdirectories
 ├── acceptance/                # Acceptance tests
@@ -26,7 +26,7 @@ chunk-cli/
     ├── anthropic/             # Anthropic Messages API client
     ├── buildprompt/           # Three-step pipeline: discover → analyze → generate
     ├── circleci/              # CircleCI REST API client
-    ├── config/                # User config (XDG_CONFIG_HOME/chunk/config.json)
+    ├── config/                # User config (XDG_CONFIG_HOME/chonk/config.json)
     ├── github/                # GitHub GraphQL client (reviews, repos)
     ├── gitremote/             # Git remote URL parsing for org/repo detection
     ├── gitutil/               # Git utility helpers
@@ -157,7 +157,7 @@ Not all values support all layers — for example, CircleCI and GitHub
 tokens have no flag, so their chain is `env var > config file`. The
 Anthropic API key and model support the full chain.
 
-User config lives at `$XDG_CONFIG_HOME/chunk/config.json` (default: `~/.config/chunk/config.json`):
+User config lives at `$XDG_CONFIG_HOME/chonk/config.json` (default: `~/.config/chonk/config.json`):
 
 ```json
 {
@@ -166,7 +166,7 @@ User config lives at `$XDG_CONFIG_HOME/chunk/config.json` (default: `~/.config/c
 }
 ```
 
-Project config lives in `.chunk/config.json` (per repository):
+Project config lives in `.chonk/config.json` (per repository):
 
 ```json
 {
@@ -190,21 +190,21 @@ in `config.Resolve` and makes clients testable.
 | `GITHUB_TOKEN` | github | GitHub authentication |
 | `GITHUB_API_URL` | github | GitHub API endpoint override |
 | `CIRCLE_TOKEN` / `CIRCLECI_TOKEN` | circleci | CircleCI authentication |
-| `CIRCLECI_ORG_ID` | sidecar | CircleCI organization ID (overrides `orgID` in `.chunk/config.json`) |
+| `CIRCLECI_ORG_ID` | sidecar | CircleCI organization ID (overrides `orgID` in `.chonk/config.json`) |
 | `CIRCLECI_BASE_URL` | circleci | CircleCI endpoint override |
 | `CLAUDE_PROJECT_DIR` | settings | IDE-provided project directory used by generated `PreToolUse` hooks |
 | `CLAUDE_WORKING_DIR` | validate | Active worktree directory (Stop hook context) |
-| `CHUNK_HOOKS_DISABLED` | validate, hook | Disable Stop-hook validation when set (any non-empty value) |
+| `chonk_HOOKS_DISABLED` | validate, hook | Disable Stop-hook validation when set (any non-empty value) |
 | `XDG_CONFIG_HOME` | config | User config directory (default: `~/.config`) |
 | `XDG_DATA_HOME` | sidecar | Per-project state directory (default: `~/.local/share`) |
 
 ## Pre-Commit Hooks
 
-`chunk init` generates `.claude/settings.json` with a `PreToolUse` hook that
+`chonk init` generates `.claude/settings.json` with a `PreToolUse` hook that
 runs configured validation commands before the AI agent commits code. See
 **[docs/HOOKS.md](HOOKS.md)** for details.
 
-`chunk validate` runs those same commands manually, with SHA256-based content
+`chonk validate` runs those same commands manually, with SHA256-based content
 caching so unchanged files skip re-execution.
 
 ## HTTP Client (`internal/httpcl/`)

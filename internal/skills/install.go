@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CircleCI-Public/chunk-cli/skills"
+	"github.com/CircleCI-Public/chonk-cli/skills"
 )
 
 // State describes the installation state of a skill for a specific agent.
@@ -26,20 +26,20 @@ type Skill struct {
 // All is the ordered list of bundled skills.
 var All = []Skill{
 	{
-		Name:        "chunk-testing-gaps",
-		Description: `Use when asked to "find testing gaps", "chunk testing-gaps", "mutation test", "mutate this code", or "find surviving mutants". Runs a 4-stage mutation testing process.`,
+		Name:        "chonk-testing-gaps",
+		Description: `Use when asked to "find testing gaps", "chonk testing-gaps", "mutation test", "mutate this code", or "find surviving mutants". Runs a 4-stage mutation testing process.`,
 	},
 	{
-		Name:        "chunk-review",
-		Description: `Use when asked to "review recent changes", "chunk review", "review my diff", "review this PR", or "review my changes". Applies team-specific review standards from .chunk/review-prompt.md.`,
+		Name:        "chonk-review",
+		Description: `Use when asked to "review recent changes", "chonk review", "review my diff", "review this PR", or "review my changes". Applies team-specific review standards from .chonk/review-prompt.md.`,
 	},
 	{
 		Name:        "debug-ci-failures",
 		Description: `Debug CircleCI build failures, analyze test results, and identify flaky tests. Use when asked to "debug CI", "why is CI failing", "fix CI failures", "find flaky tests", or "check CircleCI".`,
 	},
 	{
-		Name:        "chunk-sidecar",
-		Description: `Run build/test/validate on a remote chunk sidecar instead of locally. Use when asked to "validate on the sidecar", "run tests on the sidecar", "sync to sidecar", "check this on the sidecar", or when edits need remote verification. Also covers creating sidecars, snapshots, and env customization.`,
+		Name:        "chonk-sidecar",
+		Description: `Run build/test/validate on a remote chonk sidecar instead of locally. Use when asked to "validate on the sidecar", "run tests on the sidecar", "sync to sidecar", "check this on the sidecar", or when edits need remote verification. Also covers creating sidecars, snapshots, and env customization.`,
 	},
 }
 

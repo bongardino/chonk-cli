@@ -15,10 +15,10 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/session"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/session"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
 )
 
 // hookPayload is the JSON Claude Code sends to Stop hooks via stdin.
@@ -59,7 +59,7 @@ func TestValidateHookExitsOneWhenCircleCITokenMissingAndRemoteCommands(t *testin
 	assert.Equal(t, ec.ExitCode(), 1)
 	assert.Assert(t, strings.Contains(stderr, "CircleCI auth is not configured"),
 		"expected auth message in stderr, got: %q", stderr)
-	assert.Assert(t, strings.Contains(stderr, "chunk auth set circleci"),
+	assert.Assert(t, strings.Contains(stderr, "chonk auth set circleci"),
 		"expected auth hint in stderr, got: %q", stderr)
 }
 
@@ -146,7 +146,7 @@ func TestValidateEnvFlagBadValue(t *testing.T) {
 	dir := t.TempDir()
 
 	// Write a minimal project config so validate doesn't fail with "no commands".
-	cfgDir := filepath.Join(dir, ".chunk")
+	cfgDir := filepath.Join(dir, ".chonk")
 	assert.NilError(t, os.MkdirAll(cfgDir, 0o755))
 	assert.NilError(t, os.WriteFile(
 		filepath.Join(cfgDir, "config.json"),

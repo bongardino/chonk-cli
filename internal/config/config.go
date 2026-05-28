@@ -12,7 +12,7 @@ import (
 
 	"github.com/sethvargo/go-envconfig"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/keyring"
+	"github.com/CircleCI-Public/chonk-cli/internal/keyring"
 )
 
 // marshalIndent encodes v as indented JSON without HTML-escaping special characters
@@ -40,11 +40,11 @@ const (
 	// SourceConfigFile is the source label used when a value comes from the user config file.
 	SourceConfigFile = "Config file (user config)"
 
-	// SourceProjectConfig is the source label for values from .chunk/config.json.
-	SourceProjectConfig = "Project config (.chunk/config.json)"
+	// SourceProjectConfig is the source label for values from .chonk/config.json.
+	SourceProjectConfig = "Project config (.chonk/config.json)"
 )
 
-// Chunk-specific environment variable names.
+// chonk-specific environment variable names.
 //
 //nolint:gosec // env var names, not credentials
 const (
@@ -57,7 +57,7 @@ const (
 	EnvGitHubAPIURL       = "GITHUB_API_URL"
 	EnvModel              = "CODE_REVIEW_CLI_MODEL"
 	EnvCircleCIOrgID      = "CIRCLECI_ORG_ID"
-	EnvChunkHooksDisabled = "CHUNK_HOOKS_DISABLED"
+	EnvchonkHooksDisabled = "chonk_HOOKS_DISABLED"
 )
 
 // System/standard environment variable names.
@@ -300,7 +300,7 @@ func MaskKey(key string) string {
 }
 
 // ResolveOrgID returns the CircleCI org ID for display in config show.
-// Priority: CIRCLECI_ORG_ID env var > orgID in .chunk/config.json for workDir.
+// Priority: CIRCLECI_ORG_ID env var > orgID in .chonk/config.json for workDir.
 func ResolveOrgID(workDir string) (value, source string) {
 	env, err := LoadEnv(context.Background())
 	if err == nil && env.CircleCIOrgID != "" {
@@ -321,7 +321,7 @@ var ValidConfigKeys = map[string]bool{
 }
 
 // ValidProjectConfigKeys are the keys accepted by "config set" that write to
-// the project config (.chunk/config.json).
+// the project config (.chonk/config.json).
 var ValidProjectConfigKeys = map[string]bool{
 	"orgID":                   true,
 	"validation.sidecarImage": true,

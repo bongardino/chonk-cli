@@ -9,13 +9,13 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/closer"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/closer"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
 )
 
-const completionTag = "# chunk shell completion"
+const completionTag = "# chonk shell completion"
 
 func newCompletionCmd() *cobra.Command {
 	cmd := &cobra.Command{
@@ -43,7 +43,7 @@ func detectShell(home string) (shellConfig, error) {
 		return shellConfig{
 			name:   "zsh",
 			rcFile: filepath.Join(home, ".zshrc"),
-			source: "source <(chunk completion zsh)",
+			source: "source <(chonk completion zsh)",
 		}, nil
 	case strings.HasSuffix(shell, "bash"):
 		rcFile := filepath.Join(home, ".bash_profile")
@@ -53,7 +53,7 @@ func detectShell(home string) (shellConfig, error) {
 		return shellConfig{
 			name:   "bash",
 			rcFile: rcFile,
-			source: "source <(chunk completion bash)",
+			source: "source <(chonk completion bash)",
 		}, nil
 	default:
 		return shellConfig{}, &userError{
@@ -191,7 +191,7 @@ func newCompletionUninstallCmd() *cobra.Command {
 					skip = true
 					continue
 				}
-				if skip && strings.Contains(line, "source <(chunk completion") {
+				if skip && strings.Contains(line, "source <(chonk completion") {
 					skip = false
 					continue
 				}

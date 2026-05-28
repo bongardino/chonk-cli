@@ -8,14 +8,14 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/upgrade"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/upgrade"
 )
 
 func newUpgradeCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "upgrade",
-		Short: "Upgrade chunk to the latest version",
+		Short: "Upgrade chonk to the latest version",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			streams := iostream.FromCmd(cmd)
 
@@ -24,7 +24,7 @@ func newUpgradeCmd() *cobra.Command {
 				apiBase = "https://api.github.com"
 			}
 
-			installPath := os.Getenv("CHUNK_INSTALL_PATH")
+			installPath := os.Getenv("chonk_INSTALL_PATH")
 			if installPath == "" {
 				execPath, err := os.Executable()
 				if err != nil {

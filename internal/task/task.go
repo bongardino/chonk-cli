@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
 )
 
 type RunParams struct {
@@ -30,8 +30,8 @@ func TriggerRun(ctx context.Context, client *circleci.Client, cfg *RunConfig, pa
 		AgentType:          "prompt",
 		DefinitionID:       defID,
 		CheckoutBranch:     branch,
-		TriggerSource:      "chunk-cli",
-		ChunkEnvironmentID: envID,
+		TriggerSource:      "chonk-cli",
+		chonkEnvironmentID: envID,
 		Parameters: map[string]interface{}{
 			"agent-type":             "prompt",
 			"custom-prompt":          params.Prompt,

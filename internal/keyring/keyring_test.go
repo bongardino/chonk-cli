@@ -7,7 +7,7 @@ import (
 	gokeyring "github.com/zalando/go-keyring"
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/keyring"
+	"github.com/CircleCI-Public/chonk-cli/internal/keyring"
 )
 
 func TestMain(m *testing.M) {

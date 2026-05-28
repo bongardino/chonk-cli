@@ -12,7 +12,7 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
 )
 
 // sessionID returns a unique session ID for each test to prevent state leakage.
@@ -125,8 +125,8 @@ func TestHooksDisabled_EnvVar(t *testing.T) {
 
 func TestHooksDisabled_SentinelFile(t *testing.T) {
 	dir := t.TempDir()
-	assert.NilError(t, os.MkdirAll(filepath.Join(dir, ".chunk"), 0o755))
-	assert.NilError(t, os.WriteFile(filepath.Join(dir, ".chunk", "hooks-disabled"), []byte{}, 0o644))
+	assert.NilError(t, os.MkdirAll(filepath.Join(dir, ".chonk"), 0o755))
+	assert.NilError(t, os.WriteFile(filepath.Join(dir, ".chonk", "hooks-disabled"), []byte{}, 0o644))
 	assert.Equal(t, HooksDisabled(dir, false), true)
 }
 

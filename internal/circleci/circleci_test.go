@@ -8,8 +8,8 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
 )
 
 // newTestClient creates a Client pointed at the given test server.
@@ -305,7 +305,7 @@ func TestTriggerRun(t *testing.T) {
 		ctx := context.Background()
 
 		resp, err := client.TriggerRun(ctx, "org-1", "proj-1", TriggerRunRequest{
-			AgentType:      "chunk",
+			AgentType:      "chonk",
 			DefinitionID:   "def-1",
 			CheckoutBranch: "main",
 			TriggerSource:  "cli",

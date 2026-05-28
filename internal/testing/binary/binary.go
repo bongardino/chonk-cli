@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/env"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/env"
 )
 
 var (
@@ -21,17 +21,17 @@ var (
 	buildErr   error
 )
 
-// BuildBinary compiles the chunk CLI binary once and returns its path.
+// BuildBinary compiles the chonk CLI binary once and returns its path.
 // Call from TestMain.
 func BuildBinary() (string, error) {
 	buildOnce.Do(func() {
-		dir, err := os.MkdirTemp("", "chunk-acceptance-*")
+		dir, err := os.MkdirTemp("", "chonk-acceptance-*")
 		if err != nil {
 			buildErr = fmt.Errorf("create temp dir: %w", err)
 			return
 		}
 
-		binaryPath = filepath.Join(dir, "chunk")
+		binaryPath = filepath.Join(dir, "chonk")
 
 		// Find the repo root (parent of acceptance/)
 		repoRoot, err := filepath.Abs(filepath.Join("..", ""))
@@ -64,13 +64,13 @@ type CLIResult struct {
 	ExitCode int
 }
 
-// RunCLI executes the chunk binary with the given args, env, and working directory.
+// RunCLI executes the chonk binary with the given args, env, and working directory.
 func RunCLI(t *testing.T, args []string, e *env.TestEnv, workDir string) CLIResult {
 	t.Helper()
 	return RunCLIWithStdin(t, args, e, workDir, nil)
 }
 
-// RunCLIWithStdin executes the chunk binary with the given args, env, working directory,
+// RunCLIWithStdin executes the chonk binary with the given args, env, working directory,
 // and optional stdin data.
 func RunCLIWithStdin(t *testing.T, args []string, e *env.TestEnv, workDir string, stdin []byte) CLIResult {
 	t.Helper()

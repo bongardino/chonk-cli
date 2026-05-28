@@ -10,11 +10,11 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/binary"
-	testenv "github.com/CircleCI-Public/chunk-cli/internal/testing/env"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/gitrepo"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/recorder"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/binary"
+	testenv "github.com/CircleCI-Public/chonk-cli/internal/testing/env"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/gitrepo"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/recorder"
 )
 
 func TestSidecarsListHappyPath(t *testing.T) {

@@ -8,12 +8,12 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/authprompt"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/keyring"
-	"github.com/CircleCI-Public/chunk-cli/internal/tui"
-	"github.com/CircleCI-Public/chunk-cli/internal/ui"
+	"github.com/CircleCI-Public/chonk-cli/internal/authprompt"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/keyring"
+	"github.com/CircleCI-Public/chonk-cli/internal/tui"
+	"github.com/CircleCI-Public/chonk-cli/internal/ui"
 )
 
 const (
@@ -72,7 +72,7 @@ func newAuthSetCmd() *cobra.Command {
 
 func authSetCircleCI(ctx context.Context, io iostream.Streams, baseURL string, envSet, force, insecureStorage bool) error {
 	io.Println("")
-	io.Println(ui.Bold("Chunk CLI - CircleCI Token Setup"))
+	io.Println(ui.Bold("chonk CLI - CircleCI Token Setup"))
 	io.Println("")
 	io.Println("Create a CircleCI token at https://app.circleci.com/settings/user/tokens")
 	printSaveHint(io, "Token", insecureStorage)
@@ -131,7 +131,7 @@ func authSetCircleCI(ctx context.Context, io iostream.Streams, baseURL string, e
 
 func authSetAnthropic(ctx context.Context, io iostream.Streams, baseURL string, envSet, force, insecureStorage bool) error {
 	io.Println("")
-	io.Println(ui.Bold("Chunk CLI - Anthropic API Key Setup"))
+	io.Println(ui.Bold("chonk CLI - Anthropic API Key Setup"))
 	io.Println("")
 	io.Println("Enter your Anthropic API key (starts with sk-ant-).")
 	printSaveHint(io, "Key", insecureStorage)
@@ -208,7 +208,7 @@ func authSetAnthropic(ctx context.Context, io iostream.Streams, baseURL string, 
 
 	io.Println("")
 	printSaved(io, "Anthropic API key", insecureStorage)
-	io.Println(ui.Dim("You can now run code reviews with: chunk build-prompt"))
+	io.Println(ui.Dim("You can now run code reviews with: chonk build-prompt"))
 	return nil
 }
 
@@ -243,7 +243,7 @@ func newAuthStatusCmd() *cobra.Command {
 			io := iostream.FromCmd(cmd)
 
 			io.Println("")
-			io.Println(ui.Bold("Chunk CLI - Authentication Status"))
+			io.Println(ui.Bold("chonk CLI - Authentication Status"))
 			io.Println("")
 
 			insecureStorage, _ := cmd.Flags().GetBool("insecure-storage")
@@ -266,7 +266,7 @@ func newAuthStatusCmd() *cobra.Command {
 					io.ErrPrintln(ui.FormatError(
 						"CircleCI token validation failed.",
 						"",
-						"Run `chunk auth set circleci` to set a new token.",
+						"Run `chonk auth set circleci` to set a new token.",
 					))
 					hasFailure = true
 				} else {
@@ -287,7 +287,7 @@ func newAuthStatusCmd() *cobra.Command {
 					io.ErrPrintln(ui.FormatError(
 						"API key validation failed.",
 						"The API key could not be validated with the Anthropic API.",
-						"Run `chunk auth set anthropic` to set a new key.",
+						"Run `chonk auth set anthropic` to set a new key.",
 					))
 					hasFailure = true
 				} else {
@@ -300,7 +300,7 @@ func newAuthStatusCmd() *cobra.Command {
 			io.Println(ui.Bold("GitHub"))
 			if rc.GitHubToken == "" {
 				io.Println("  Not set")
-				io.Println(ui.Dim("  Run `chunk auth set github` to configure."))
+				io.Println(ui.Dim("  Run `chonk auth set github` to configure."))
 			} else {
 				io.Printf("  Source: %s\n", rc.GitHubTokenSource)
 				io.Printf("  Token:  %s\n", config.MaskKey(rc.GitHubToken))
@@ -309,7 +309,7 @@ func newAuthStatusCmd() *cobra.Command {
 					io.ErrPrintln(ui.FormatError(
 						"GitHub token validation failed.",
 						"",
-						"Run `chunk auth set github` to set a new token.",
+						"Run `chonk auth set github` to set a new token.",
 					))
 					hasFailure = true
 				} else {
@@ -442,7 +442,7 @@ func authRemoveCircleCI(io iostream.Streams, envSet, force, insecureStorage bool
 		if cfg, err := config.Load(); err == nil && cfg.CircleCIToken != "" {
 			cfgPath, _ := config.Path()
 			io.Println(ui.Warning("A CircleCI token is still stored in the config file: " + cfgPath))
-			io.Println(ui.Dim("Run `chunk auth remove --insecure-storage circleci` to remove it, or edit the file directly."))
+			io.Println(ui.Dim("Run `chonk auth remove --insecure-storage circleci` to remove it, or edit the file directly."))
 		}
 	}
 	if envSet {
@@ -505,7 +505,7 @@ func authRemoveAnthropic(io iostream.Streams, envSet, force, insecureStorage boo
 		if cfg, err := config.Load(); err == nil && cfg.AnthropicAPIKey != "" {
 			cfgPath, _ := config.Path()
 			io.Println(ui.Warning("An Anthropic API key is still stored in the config file: " + cfgPath))
-			io.Println(ui.Dim("Run `chunk auth remove --insecure-storage anthropic` to remove it, or edit the file directly."))
+			io.Println(ui.Dim("Run `chonk auth remove --insecure-storage anthropic` to remove it, or edit the file directly."))
 		}
 	}
 	if envSet {
@@ -516,7 +516,7 @@ func authRemoveAnthropic(io iostream.Streams, envSet, force, insecureStorage boo
 
 func authSetGitHub(ctx context.Context, io iostream.Streams, baseURL string, envSet, force, insecureStorage bool) error {
 	io.Println("")
-	io.Println(ui.Bold("Chunk CLI - GitHub Token Setup"))
+	io.Println(ui.Bold("chonk CLI - GitHub Token Setup"))
 	io.Println("")
 	io.Println("Create a token at https://github.com/settings/tokens")
 	printSaveHint(io, "Token", insecureStorage)
@@ -642,7 +642,7 @@ func authRemoveGitHub(io iostream.Streams, envSet, force, insecureStorage bool) 
 		if cfg, err := config.Load(); err == nil && cfg.GitHubToken != "" {
 			cfgPath, _ := config.Path()
 			io.Println(ui.Warning("A GitHub token is still stored in the config file: " + cfgPath))
-			io.Println(ui.Dim("Run `chunk auth remove --insecure-storage github` to remove it, or edit the file directly."))
+			io.Println(ui.Dim("Run `chonk auth remove --insecure-storage github` to remove it, or edit the file directly."))
 		}
 	}
 	if envSet {

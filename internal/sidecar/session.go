@@ -15,17 +15,17 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/closer"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/closer"
 )
 
 const (
-	defaultKeyName = "chunk_ai"
+	defaultKeyName = "chonk_ai"
 	defaultSSHUser = "user"
-	knownHostsFile = "chunk_ai_known_hosts"
+	knownHostsFile = "chonk_ai_known_hosts"
 )
 
-// DefaultKeyPath returns the default SSH private key path used by chunk.
+// DefaultKeyPath returns the default SSH private key path used by chonk.
 func DefaultKeyPath() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {

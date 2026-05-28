@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/anthropic"
-	"github.com/CircleCI-Public/chunk-cli/internal/circleci"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
-	"github.com/CircleCI-Public/chunk-cli/internal/github"
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
-	"github.com/CircleCI-Public/chunk-cli/internal/keyring"
-	"github.com/CircleCI-Public/chunk-cli/internal/version"
+	"github.com/CircleCI-Public/chonk-cli/internal/anthropic"
+	"github.com/CircleCI-Public/chonk-cli/internal/circleci"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/github"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
+	"github.com/CircleCI-Public/chonk-cli/internal/keyring"
+	"github.com/CircleCI-Public/chonk-cli/internal/version"
 )
 
 // ErrNeedsAuth is returned by Resolve* functions when no credentials are

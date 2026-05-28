@@ -16,12 +16,12 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/anthropic"
-	ghpkg "github.com/CircleCI-Public/chunk-cli/internal/github"
-	"github.com/CircleCI-Public/chunk-cli/internal/iostream"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fakes"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/fixtures"
-	"github.com/CircleCI-Public/chunk-cli/internal/testing/gitrepo"
+	"github.com/CircleCI-Public/chonk-cli/internal/anthropic"
+	ghpkg "github.com/CircleCI-Public/chonk-cli/internal/github"
+	"github.com/CircleCI-Public/chonk-cli/internal/iostream"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fakes"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/fixtures"
+	"github.com/CircleCI-Public/chonk-cli/internal/testing/gitrepo"
 )
 
 func testStatus(buf *bytes.Buffer) iostream.StatusFunc {

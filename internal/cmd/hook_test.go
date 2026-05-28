@@ -9,7 +9,7 @@ import (
 
 	"gotest.tools/v3/assert"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
 )
 
 func runHooksCmd(t *testing.T, dir string, args ...string) (string, string, error) {
@@ -29,19 +29,19 @@ func TestHooksDisable_CreatesSentinel(t *testing.T) {
 	dir := t.TempDir()
 	_, _, err := runHooksCmd(t, dir, "disable")
 	assert.NilError(t, err)
-	_, statErr := os.Stat(filepath.Join(dir, ".chunk", "hooks-disabled"))
+	_, statErr := os.Stat(filepath.Join(dir, ".chonk", "hooks-disabled"))
 	assert.NilError(t, statErr, "expected sentinel file to exist")
 }
 
 func TestHooksEnable_RemovesSentinel(t *testing.T) {
 	dir := t.TempDir()
-	chunkDir := filepath.Join(dir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "hooks-disabled"), []byte{}, 0o644))
+	chonkDir := filepath.Join(dir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "hooks-disabled"), []byte{}, 0o644))
 
 	_, _, err := runHooksCmd(t, dir, "enable")
 	assert.NilError(t, err)
-	_, statErr := os.Stat(filepath.Join(chunkDir, "hooks-disabled"))
+	_, statErr := os.Stat(filepath.Join(chonkDir, "hooks-disabled"))
 	assert.Assert(t, os.IsNotExist(statErr), "expected sentinel file to be removed")
 }
 
@@ -53,9 +53,9 @@ func TestHooksEnable_NoopWhenAlreadyEnabled(t *testing.T) {
 
 func TestHooksStatus_Disabled(t *testing.T) {
 	dir := t.TempDir()
-	chunkDir := filepath.Join(dir, ".chunk")
-	assert.NilError(t, os.MkdirAll(chunkDir, 0o755))
-	assert.NilError(t, os.WriteFile(filepath.Join(chunkDir, "hooks-disabled"), []byte{}, 0o644))
+	chonkDir := filepath.Join(dir, ".chonk")
+	assert.NilError(t, os.MkdirAll(chonkDir, 0o755))
+	assert.NilError(t, os.WriteFile(filepath.Join(chonkDir, "hooks-disabled"), []byte{}, 0o644))
 
 	out, _, err := runHooksCmd(t, dir, "status")
 	assert.NilError(t, err)
@@ -69,10 +69,10 @@ func TestHooksStatus_Enabled(t *testing.T) {
 	assert.Assert(t, strings.Contains(out, "enabled"), "got: %s", out)
 }
 
-// TestValidateHookPath_HooksDisabled verifies that when CHUNK_HOOKS_DISABLED is
+// TestValidateHookPath_HooksDisabled verifies that when chonk_HOOKS_DISABLED is
 // set the validate hook path exits 1 and prints a clear message to stderr.
 func TestValidateHookPath_HooksDisabled(t *testing.T) {
-	t.Setenv(config.EnvChunkHooksDisabled, "1")
+	t.Setenv(config.EnvchonkHooksDisabled, "1")
 
 	dir := t.TempDir()
 	root := NewRootCmd("test")

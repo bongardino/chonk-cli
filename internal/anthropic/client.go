@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	hc "github.com/CircleCI-Public/chunk-cli/internal/httpcl"
-	"github.com/CircleCI-Public/chunk-cli/internal/version"
+	hc "github.com/CircleCI-Public/chonk-cli/internal/httpcl"
+	"github.com/CircleCI-Public/chonk-cli/internal/version"
 )
 
 var (

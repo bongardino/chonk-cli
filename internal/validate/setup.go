@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/anthropic"
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/anthropic"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
 )
 
 // defaultTestCommand is used when no toolchain is detected and Claude is unavailable.
@@ -179,7 +179,7 @@ func gatherRepoContext(workDir string, rootFiles []string) string {
 		"Cargo.toml",
 		"Taskfile.yml",
 		"Taskfile.yaml",
-		".chunk/config.json",
+		".chonk/config.json",
 		".npmrc",
 		".yarnrc",
 		".yarnrc.yml",

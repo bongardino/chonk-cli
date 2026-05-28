@@ -9,7 +9,7 @@ import (
 	udiff "github.com/aymanbagabas/go-udiff"
 )
 
-// CommitMatcher is the hook matcher string that chunk manages.
+// CommitMatcher is the hook matcher string that chonk manages.
 const CommitMatcher = "Bash(git commit*)"
 
 // MergeResult holds the computed merge without performing any I/O.
@@ -20,7 +20,7 @@ type MergeResult struct {
 }
 
 // Merge computes the merged settings from existing and generated JSON bytes.
-// It preserves all unknown keys in the existing settings and applies chunk's
+// It preserves all unknown keys in the existing settings and applies chonk's
 // generated keys on top. Returns data only — display and file writing are
 // the caller's responsibility.
 func Merge(existing, generated []byte) (*MergeResult, error) {
@@ -57,7 +57,7 @@ func Merge(existing, generated []byte) (*MergeResult, error) {
 	// Union permissions.allow.
 	mergePermissionsAllow(merged, generatedMap)
 
-	// Merge hooks.PreToolUse — replace the chunk-managed hook group by matcher.
+	// Merge hooks.PreToolUse — replace the chonk-managed hook group by matcher.
 	mergeHooks(merged, generatedMap)
 
 	mergedBytes, err := json.MarshalIndent(merged, "", "  ")
@@ -120,7 +120,7 @@ func mergePermissionsAllow(merged, generated map[string]interface{}) {
 	mergedPerms["allow"] = result
 }
 
-// mergeHooks replaces the chunk-managed hook group (matched by CommitMatcher)
+// mergeHooks replaces the chonk-managed hook group (matched by CommitMatcher)
 // within PreToolUse, preserving all other hook types and groups.
 func mergeHooks(merged, generated map[string]interface{}) {
 	genHooks, ok := generated["hooks"].(map[string]interface{})
@@ -132,19 +132,19 @@ func mergeHooks(merged, generated map[string]interface{}) {
 		return
 	}
 
-	// Find the chunk-managed group in generated hooks.
-	var chunkGroup interface{}
+	// Find the chonk-managed group in generated hooks.
+	var chonkGroup interface{}
 	for _, g := range genPreToolUse {
 		group, isMap := g.(map[string]interface{})
 		if !isMap {
 			continue
 		}
 		if matcher, _ := group["matcher"].(string); matcher == CommitMatcher {
-			chunkGroup = g
+			chonkGroup = g
 			break
 		}
 	}
-	if chunkGroup == nil {
+	if chonkGroup == nil {
 		return
 	}
 
@@ -168,13 +168,13 @@ func mergeHooks(merged, generated map[string]interface{}) {
 			continue
 		}
 		if matcher, _ := group["matcher"].(string); matcher == CommitMatcher {
-			mergedPreToolUse[i] = chunkGroup
+			mergedPreToolUse[i] = chonkGroup
 			replaced = true
 			break
 		}
 	}
 	if !replaced {
-		mergedPreToolUse = append(mergedPreToolUse, chunkGroup)
+		mergedPreToolUse = append(mergedPreToolUse, chonkGroup)
 	}
 
 	mergedHooks["PreToolUse"] = mergedPreToolUse

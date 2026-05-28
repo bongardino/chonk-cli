@@ -7,5 +7,5 @@ import "fmt"
 var Value = "dev"
 
 func UserAgent() string {
-	return fmt.Sprintf("Chunk-CLI (%s)", Value)
+	return fmt.Sprintf("chonk-CLI (%s)", Value)
 }

@@ -6,7 +6,7 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/config"
+	"github.com/CircleCI-Public/chonk-cli/internal/config"
 )
 
 var (

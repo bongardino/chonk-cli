@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/CircleCI-Public/chunk-cli/internal/secrets"
-	"github.com/CircleCI-Public/chunk-cli/internal/sidecar"
+	"github.com/CircleCI-Public/chonk-cli/internal/secrets"
+	"github.com/CircleCI-Public/chonk-cli/internal/sidecar"
 )
 
 const defaultEnvFile = ".env.local"
